@@ -1,0 +1,51 @@
+/* Seasonal palette and page rhythm. No layout or content changes. */
+body.season-christmas {
+  --christmas-fir: #173f36;
+  --christmas-emerald: #327b65;
+  --christmas-wine: #782f40;
+  --christmas-gold: #d9b775;
+  --christmas-ivory: #fff8ec;
+  --christmas-mist: #e4efe8;
+  --color-primary: #9de0d2;
+  --color-secondary: #bda7d8;
+  --color-primary-strong: #327b65;
+  --color-secondary-strong: #782f40;
+  --color-accent-green: #23604e;
+  --color-accent-purple: #6a4d99;
+  --color-accent-yellow: #b18742;
+  --color-text-main: #343d38;
+  --color-light: #fffdf8;
+  --color-light-alt: #f3eee5;
+  background:
+    radial-gradient(ellipse at 8% 14%, #d9b77520, transparent 32rem),
+    radial-gradient(ellipse at 93% 58%, #327b6517, transparent 30rem),
+    #fff8ec;
+}
+.season-christmas #root { background: transparent; }
+.season-christmas ::selection { color: #173f36; background: #ead6a9; }
+.season-christmas .ceo-container,
+.season-christmas .our-technology,
+.season-christmas .event-section {
+  background:
+    radial-gradient(ellipse at 8% 12%, #d9b77520, transparent 38%),
+    radial-gradient(ellipse at 95% 85%, #327b6516, transparent 40%),
+    linear-gradient(180deg, #fffdf8, #f7f1e6 58%, #fff8ec);
+}
+.season-christmas .services,
+.season-christmas .about-container,
+.season-christmas .contact {
+  background:
+    radial-gradient(ellipse at 94% 12%, #782f400a, transparent 35%),
+    radial-gradient(ellipse at 4% 85%, #327b6517, transparent 40%),
+    linear-gradient(180deg, #fff8ec, #eaf2eb 52%, #fffdf8);
+}
+.season-christmas .trustbar {
+  background: linear-gradient(90deg, #f3e8d2, #fffdf8 45%, #e4efe8);
+}
+.season-christmas .footer {
+  background: linear-gradient(180deg, #fffdf8, #e4efe8);
+}
+.season-christmas .section-title { color: #23604e; }
+.season-christmas .section-title::after {
+  background: linear-gradient(90deg, #327b65, #d9b775, #782f40);
+}

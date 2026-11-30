@@ -1,7 +1,8 @@
 export const seasonalConfig = {
-  enabled: false,
-  previewTheme: null,
-  fallbackTheme: null,
+  // Temporary always-on preview on feat/christmas-2026 only.
+  enabled: true,
+  previewTheme: "christmas",
+  fallbackTheme: "christmas",
   schedule: [],
 };
 
