@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import ChristmasScene from "./ChristmasScene.jsx";
 
 export default function ChristmasFooter() {
   const [footer, setFooter] = useState(null);
@@ -13,7 +14,7 @@ export default function ChristmasFooter() {
   if (!footer) return null;
   return createPortal(
     <div className="christmas-footer-greeting">
-      <div className="christmas-footer-stars" aria-hidden="true"><span/><span/><span/></div>
+      <ChristmasScene type="footer"/>
       <strong>¡Felices fiestas!</strong>
       <p>Que esta Navidad esté llena de bienestar, movimiento y momentos de equilibrio. Con cariño, el equipo de Equilibria.</p>
     </div>, footer
