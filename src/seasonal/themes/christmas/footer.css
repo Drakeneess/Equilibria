@@ -1,0 +1,38 @@
+/* A closing festive scene, with all contact and legal details still in a light card. */
+.season-christmas .footer {
+  --christmas-corner: url("/seasonal/christmas/poinsettia.svg");
+  --christmas-opposite: url("/seasonal/christmas/tree.svg");
+  background: radial-gradient(ellipse at 15% 10%,#d9b77530,transparent 36%), radial-gradient(ellipse at 86% 90%,#782f4050,transparent 35%), linear-gradient(155deg,#173f36,#102c26);
+}
+.season-christmas .footer-shell {
+  border-color: #d9b775b0;
+  background: linear-gradient(145deg,#fffdf8,#f1eee4);
+  box-shadow: 0 24px 68px #071a165c, inset 0 1px 0 #fff;
+}
+.season-christmas .footer-col { border-color: #b1874240; background: #fffdf8c9; }
+.season-christmas .footer-col h4, .season-christmas .footer-brand h3 { color: #23604e; }
+.season-christmas .footer-brand { border-bottom-color: #b187424d; }
+.season-christmas .footer-icon { color: #23604e; }
+.season-christmas .christmas-footer-greeting {
+  position: relative; z-index: 2; width: min(100%,1120px);
+  margin: 1.1rem auto .25rem; padding: 1.5rem 1rem 1.1rem;
+  text-align: center; color: #fff8ec;
+  font-family: Nunito, sans-serif;
+  border-top: 1px solid #d9b77555;
+}
+.season-christmas .christmas-footer-greeting strong {
+  display: block; color: #f4d99e; font: 700 clamp(1.35rem,3vw,2rem)/1.25 Poppins,sans-serif;
+  margin: .4rem 0 .5rem;
+}
+.season-christmas .christmas-footer-greeting p { margin: 0 auto; max-width: 570px; font-size: .95rem; color: #fff8ec; }
+.season-christmas .christmas-footer-stars {
+  display: flex; justify-content: center; align-items: center; gap: .75rem;
+}
+.season-christmas .christmas-footer-stars span {
+  width: 11px; height: 11px; background: #d9b775;
+  clip-path: polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+  animation: christmas-section-sparkle 4s ease-in-out infinite alternate;
+}
+.season-christmas .christmas-footer-stars span:nth-child(2) { width: 19px; height: 19px; animation-delay: -1.5s; }
+.season-christmas .christmas-footer-stars span:nth-child(3) { animation-delay: -2.5s; }
+@media (prefers-reduced-motion: reduce) { .season-christmas .christmas-footer-stars span { animation: none; } }
