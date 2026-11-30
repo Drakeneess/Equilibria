@@ -66,18 +66,20 @@
 .season-christmas .christmas-light {
   position: absolute; width: 5px; height: 9px; border-radius: 45%;
   background: #fff0c9; box-shadow: 0 0 9px 3px #f6c97888;
+  translate: -50% 0;
   animation: christmas-twinkle 4.8s ease-in-out infinite alternate;
 }
 .season-christmas .christmas-ornament {
-  position: absolute; top: 0; width: var(--size); height: calc(var(--length) + var(--size));
-  transform-origin: 50% 0; animation: christmas-sway 7s ease-in-out infinite alternate;
+  position: absolute; top: 0; width: 0; height: calc(var(--length) + var(--size));
+  transform-origin: 0 0; animation: christmas-sway 7s ease-in-out infinite alternate;
 }
 .season-christmas .christmas-ornament::before {
-  content: ""; position: absolute; left: 50%; top: 0; height: var(--length);
-  width: 1px; background: #d9b775b0;
+  content: ""; position: absolute; left: 0; top: 0; height: calc(var(--length) + 2px);
+  width: 1px; translate: -50% 0; background: #d9b775b0;
 }
 .season-christmas .christmas-ornament > span {
-  position: absolute; top: var(--length); width: var(--size); aspect-ratio: 1; border-radius: 50%;
+  position: absolute; top: calc(var(--length) + var(--size) * .1); left: 0;
+  translate: -50% 0; width: var(--size); height: var(--size); border-radius: 50%;
   border: 1px solid #e9c98b70;
   background: radial-gradient(circle at 32% 24%, #fff6db, #d9b775 21%, #8d6631 67%, #3b2b17);
   box-shadow: 0 10px 20px #071a1655, inset 0 -5px 12px #0003;
@@ -86,13 +88,31 @@
   background: radial-gradient(circle at 30% 24%, #f6b6a7, #a44855 25%, #782f40 58%, #391722);
 }
 .season-christmas .christmas-ornament > span::before {
-  content: ""; position: absolute; width: 24%; height: 12%; left: 38%; top: -8%;
+  content: ""; position: absolute; width: 24%; height: 14%; left: 38%; top: -12%;
   background: linear-gradient(90deg, #98733b, #f6d99b, #98733b); border-radius: 2px;
 }
 .season-christmas .christmas-particle {
   position: absolute; width: var(--particle-size); height: var(--particle-size);
   border-radius: 50%; background: #fff1c7; box-shadow: 0 0 8px #f6d28e;
   animation: christmas-float 10s ease-in-out infinite;
+}
+.season-christmas .christmas-snow {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+}
+.season-christmas .christmas-snow-track {
+  position: absolute; top: 0; width: 0; height: 100%;
+  animation: christmas-snowfall 12s linear infinite;
+}
+.season-christmas .christmas-snowflake {
+  position: absolute; top: 0; left: 0; width: var(--snow-size); height: var(--snow-size);
+  border-radius: 50%; background: #fff;
+  opacity: var(--snow-opacity);
+  box-shadow: 0 0 5px #ffffff66;
+}
+@keyframes christmas-snowfall {
+  0% { transform: translate3d(0,-5%,0); opacity: 0; }
+  7%, 90% { opacity: 1; }
+  100% { transform: translate3d(var(--snow-drift),105%,0); opacity: 0; }
 }
 @keyframes christmas-twinkle { from { opacity: .45; } to { opacity: 1; } }
 @keyframes christmas-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
@@ -101,14 +121,16 @@
   50% { transform: translate3d(12px,20px,0); opacity: .8; }
 }
 @media (max-width: 768px) {
-  .season-christmas .christmas-ornament { scale: .62; transform-origin: 50% 0; }
-  .season-christmas .christmas-ornament:nth-of-type(2n) { display: none; }
+  .season-christmas .christmas-ornament { scale: .62; transform-origin: 0 0; }
+  .season-christmas .christmas-ornament--inner { display: none; }
+  .season-christmas .christmas-snow-track:nth-child(2n) { display: none; }
   .season-christmas .christmas-particle:nth-of-type(2n) { display: none; }
   .season-christmas .stage-hero .hero-bg { object-position: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   .season-christmas .christmas-hero-decor * { animation: none !important; }
-  .season-christmas .christmas-glow { display: none; }
+  .season-christmas .christmas-glow,
+  .season-christmas .christmas-snow { display: none; }
   .season-christmas .christmas-particle { opacity: .35; }
   .season-christmas .stage-hero .brand-panel { transform: none !important; }
 }

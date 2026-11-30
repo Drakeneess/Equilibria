@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
 const lights = Array.from({ length: 18 }, (_, i) => ({
-  x: 3 + i * 5.5, y: 6 + Math.sin(i * 0.65) * 3,
+  x: 3 + i * 5.5,
   delay: -(i % 7) * 0.8,
 }));
 const particles = Array.from({ length: 22 }, (_, i) => ({
@@ -13,11 +13,29 @@ const particles = Array.from({ length: 22 }, (_, i) => ({
   size: 2 + i % 4,
 }));
 const ornaments = [
-  { x: 10, length: 115, size: 55, tone: "gold", delay: -1 },
-  { x: 19, length: 71, size: 34, tone: "wine", delay: -3 },
-  { x: 82, length: 85, size: 41, tone: "wine", delay: -2 },
-  { x: 91, length: 140, size: 66, tone: "gold", delay: -4 },
+  { x: 11, length: 112, size: 55, tone: "gold", delay: -1 },
+  { x: 21, length: 72, size: 34, tone: "wine", delay: -3, inner: true },
+  { x: 79, length: 72, size: 34, tone: "wine", delay: -2, inner: true },
+  { x: 89, length: 112, size: 55, tone: "gold", delay: -4 },
 ];
+
+const snowflakes = Array.from({ length: 48 }, (_, i) => {
+  const duration = 8 + (i * 7 % 11);
+  return {
+    x: (i * 37 + 11) % 97 + 1,
+    duration,
+    delay: -duration * ((i * 19 % 49) / 49),
+    drift: (i % 2 ? 1 : -1) * (14 + i * 11 % 44),
+    size: 2 + i * 7 % 5,
+    opacity: 0.35 + (i * 3 % 7) * 0.09,
+  };
+});
+
+// Match the quadratic wire path in the 1000 x 100 viewBox.
+function wireY(x) {
+  const t = (x % 25) / 25;
+  return (25 + 2 * (70 - 25) * t * (1 - t)) / 10;
+}
 
 export default function ChristmasTheme() {
   const [hero, setHero] = useState(null);
@@ -68,21 +86,33 @@ export default function ChristmasTheme() {
         <div className="christmas-hero-decor" aria-hidden="true">
           <div className="christmas-glow" />
           <svg className="christmas-light-wire" viewBox="0 0 1000 100" preserveAspectRatio="none">
-            <path d="M0 25 Q125 92 250 33 T500 33 T750 33 T1000 25" />
+            <path d="M0 25 Q125 70 250 25 Q375 70 500 25 Q625 70 750 25 Q875 70 1000 25" />
           </svg>
           {lights.map((light, i) => (
             <span key={i} className="christmas-light" style={{
-              left: light.x + "%", top: (3.3 + 3.2 * Math.sin(light.x * Math.PI / 25) ** 2) + "%",
+              left: light.x + "%", top: wireY(light.x) + "%",
               animationDelay: light.delay + "s",
             }} />
           ))}
           {ornaments.map((item, i) => (
-            <span key={i} className={"christmas-ornament christmas-ornament--" + item.tone}
+            <span key={i} className={"christmas-ornament christmas-ornament--" + item.tone + (item.inner ? " christmas-ornament--inner" : "")}
               style={{ left: item.x + "%", "--length": item.length + "px",
                 "--size": item.size + "px", animationDelay: item.delay + "s" }}>
               <span />
             </span>
           ))}
+          <div className="christmas-snow">
+            {snowflakes.map((flake, i) => (
+              <span key={i} className="christmas-snow-track" style={{
+                left: flake.x + "%",
+                "--snow-size": flake.size + "px",
+                "--snow-drift": flake.drift + "px",
+                "--snow-opacity": flake.opacity,
+                animationDuration: flake.duration + "s",
+                animationDelay: flake.delay + "s",
+              }}><span className="christmas-snowflake" /></span>
+            ))}
+          </div>
           {particles.map((p, i) => (
             <span key={i} className="christmas-particle" style={{
               left: p.x + "%", top: p.y + "%", "--particle-size": p.size + "px",
