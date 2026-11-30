@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import ChristmasFooter from "./ChristmasFooter.jsx";
 
 const lights = Array.from({ length: 18 }, (_, i) => ({
   x: 3 + i * 5.5,
@@ -126,6 +127,7 @@ export default function ChristmasTheme() {
             <span key={i} style={{ left: (5 + i * 8.2) + "%", animationDelay: -(i % 5) * 0.9 + "s" }} />
           ))}
         </div>, navbar)}
+      <ChristmasFooter />
     </>
   );
 }

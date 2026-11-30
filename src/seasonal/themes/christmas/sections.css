@@ -1,0 +1,75 @@
+/* Christmas section decorations: background-only motifs never intercept input. */
+.season-christmas :is(.ceo-container,.services,.our-technology,.about-container,.event-section,.contact,.promo-single,.footer) {
+  --christmas-corner: url("/seasonal/christmas/botanical.svg");
+  --christmas-opposite: url("/seasonal/christmas/celebration.svg");
+  --christmas-art-size: clamp(142px, 20vw, 310px);
+  box-shadow: inset 0 1px 0 #b1874226;
+}
+.season-christmas .services { --christmas-corner: url("/seasonal/christmas/gifts.svg"); --christmas-opposite: url("/seasonal/christmas/botanical.svg"); }
+.season-christmas .our-technology { --christmas-corner: url("/seasonal/christmas/constellation.svg"); --christmas-opposite: url("/seasonal/christmas/constellation.svg"); }
+.season-christmas .about-container { --christmas-corner: url("/seasonal/christmas/poinsettia.svg"); --christmas-opposite: url("/seasonal/christmas/candle.svg"); }
+.season-christmas .event-section { --christmas-corner: url("/seasonal/christmas/celebration.svg"); --christmas-opposite: url("/seasonal/christmas/poinsettia.svg"); }
+.season-christmas .contact { --christmas-corner: url("/seasonal/christmas/candle.svg"); --christmas-opposite: url("/seasonal/christmas/botanical.svg"); }
+.season-christmas .promo-single { --christmas-corner: url("/seasonal/christmas/tree.svg"); --christmas-opposite: url("/seasonal/christmas/gifts.svg");
+  background: radial-gradient(ellipse at 8% 20%, #782f4010, transparent 35%), linear-gradient(180deg,#fff8ec,#e4efe8,#fffdf8);
+}
+.season-christmas :is(.ceo-container,.services,.our-technology,.about-container,.event-section,.contact,.promo-single,.footer)::before {
+  background-image: var(--christmas-corner), var(--christmas-opposite);
+  background-size: var(--christmas-art-size) auto;
+  background-repeat: no-repeat;
+  background-position: left -12px top 8px, right -20px bottom 5px;
+  mask-image: none;
+  opacity: .76;
+}
+.season-christmas :is(.ceo-container,.services,.our-technology,.about-container,.event-section,.contact,.promo-single) .section-title {
+  color: #23604e;
+}
+.season-christmas :is(.ceo-kicker,.services-kicker,.technology-kicker,.about-kicker,.event-kicker,.contact-kicker,.promo-kicker) {
+  background: linear-gradient(135deg,#fffdf8,#f4ead4);
+  border-color: #b1874266;
+  color: #365c48;
+  box-shadow: 0 8px 20px #b187421c, inset 0 1px 0 #fff;
+  gap: .4rem;
+}
+.season-christmas :is(.ceo-kicker,.services-kicker,.technology-kicker,.about-kicker,.event-kicker,.contact-kicker,.promo-kicker)::before,
+.season-christmas :is(.ceo-kicker,.services-kicker,.technology-kicker,.about-kicker,.event-kicker,.contact-kicker,.promo-kicker)::after {
+  content: ""; flex: 0 0 9px; width: 9px; height: 9px;
+  background: #b18742;
+  clip-path: polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+  animation: christmas-section-sparkle 5s ease-in-out infinite alternate;
+}
+.season-christmas :is(.ceo-kicker,.services-kicker,.technology-kicker,.about-kicker,.event-kicker,.contact-kicker,.promo-kicker)::after { animation-delay: -2s; }
+@keyframes christmas-section-sparkle {
+  from { opacity: .5; transform: scale(.85); }
+  to { opacity: 1; transform: scale(1.15); }
+}
+/* Retain card-specific image overlays, category palettes, and existing layouts. */
+.season-christmas :is(.ceo-text,.ceo-image-wrapper,.ceo-floating-card,.services-shell,.magazine-wrapper,.contact-info,.contact-map-card,.contact-video-card,.promo-frame) {
+  border-color: #b1874252;
+  box-shadow: 0 24px 58px #173f3617, 0 8px 24px #b187421c, inset 0 1px 0 #fff9;
+}
+.season-christmas :is(.service-tab,.service-card,.mag-card,.about-card,.event-card) { border-color: #b187424d; }
+.season-christmas :is(.service-card,.mag-card,.about-card,.event-card):hover {
+  box-shadow: 0 25px 55px #173f3626, 0 0 0 2px #d9b77588;
+}
+.season-christmas .service-tab.active { border-color: #b1874280; }
+.season-christmas .ceo-image-orbit { border-color: #d9b77575; }
+.season-christmas .ceo-exp-btn { background: linear-gradient(135deg,#23604e,#782f40); color: #fff; }
+.season-christmas .trustbar { border-block: 1px solid #b187424d; }
+.season-christmas .trust-item svg { color: #23604e; }
+.season-christmas .trustbar-link { color: #782f40; }
+.season-christmas .whatsapp-form :is(input,textarea):focus { border-color: #b18742; }
+.season-christmas .promo-dot.active { background: #b18742; }
+@media (max-width: 768px) {
+  .season-christmas :is(.ceo-container,.services,.our-technology,.about-container,.event-section,.contact,.promo-single,.footer) {
+    --christmas-art-size: clamp(90px, 26vw, 150px);
+  }
+  .season-christmas :is(.ceo-container,.services,.our-technology,.about-container,.event-section,.contact,.promo-single,.footer)::before {
+    opacity: .37;
+    background-position: left -15px top 2px, right -15px bottom 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-christmas :is(.ceo-kicker,.services-kicker,.technology-kicker,.about-kicker,.event-kicker,.contact-kicker,.promo-kicker)::before,
+  .season-christmas :is(.ceo-kicker,.services-kicker,.technology-kicker,.about-kicker,.event-kicker,.contact-kicker,.promo-kicker)::after { animation: none; }
+}
