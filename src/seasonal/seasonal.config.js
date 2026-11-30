@@ -1,9 +1,12 @@
 export const seasonalConfig = {
-  // Temporary always-on preview on feat/christmas-2026 only.
   enabled: true,
-  previewTheme: "christmas",
-  fallbackTheme: "christmas",
-  schedule: [],
+  previewTheme: null,
+  fallbackTheme: null,
+  // Christmas 2026: December 1–26 inclusive, Bolivia (UTC-04:00).
+  schedule: [
+    { at: "2026-12-01T00:00:00-04:00", theme: "christmas" },
+    { at: "2026-12-27T00:00:00-04:00", theme: null },
+  ],
 };
 
 export function resolveActiveTheme(now = new Date()) {
