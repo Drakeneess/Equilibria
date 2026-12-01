@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import ChristmasFooter from "./ChristmasFooter.jsx";
 import ChristmasSections from "./ChristmasSections.jsx";
+import ChristmasSound from "./ChristmasSound.jsx";
 
 const lights = Array.from({ length: 18 }, (_, i) => ({
   x: 3 + i * 5.5,
@@ -130,6 +131,7 @@ export default function ChristmasTheme() {
         </div>, navbar)}
       <ChristmasSections />
       <ChristmasFooter />
+      <ChristmasSound />
     </>
   );
 }
