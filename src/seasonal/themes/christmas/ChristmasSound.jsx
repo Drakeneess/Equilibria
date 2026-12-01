@@ -1,33 +1,96 @@
 import { useEffect, useRef, useState } from "react";
 
-// Original, synthesized festive effects. No music tracks, network requests or autoplay.
-const cues = {
-  welcome: [[659.25, 0, .55], [783.99, .13, .55], [1046.5, .28, .72]],
-  navigation: [[880, 0, .38], [1174.66, .08, .42]],
-  discovery: [[587.33, 0, .4], [880, .1, .48], [1174.66, .19, .54]],
-  sparkle: [[1046.5, 0, .35], [1567.98, .09, .42]],
-};
+// Original physical-model-style bell synthesis and traditional public-domain melodies.
+// Each strike has a metallic transient and inharmonic resonances, rather than a UI beep.
+const NOTE = { C5: 523.251, D5: 587.330, E5: 659.255, F5: 698.456, G5: 783.991, A4: 440, B4: 493.883, G4: 391.995 };
+const VOLUME = .24;
+
+function noiseBuffer(ctx) {
+  const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * .045), ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  let seed = 27391;
+  for (let i = 0; i < data.length; i++) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    data[i] = (seed / 4294967296 * 2 - 1) * Math.exp(-i / (ctx.sampleRate * .008));
+  }
+  return buffer;
+}
+
+function strike(ctx, bus, at, frequency, duration, intensity = 1, kind = "bell") {
+  const modes = kind === "sleigh"
+    ? [[1, .16, .13], [1.27, .12, .075], [1.64, .10, .085], [2.12, .08, .06], [2.83, .045, .042]]
+    : [[1, .30, .78], [2, .065, .42], [2.39, .10, .32], [3.01, VOLUME, .28], [4.18, .032, .15], [5.43, .022, .09]];
+  for (const [ratio, amplitude, ring] of modes) {
+    const end = at + Math.max(.045, duration * ring);
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency * ratio;
+    gain.gain.setValueAtTime(.0001, at);
+    gain.gain.exponentialRampToValueAtTime(amplitude * intensity, at + .003);
+    gain.gain.exponentialRampToValueAtTime(.0001, end);
+    oscillator.connect(gain).connect(bus);
+    oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
+    oscillator.start(at);
+    oscillator.stop(end + .005);
+  }
+  const impact = ctx.createBufferSource();
+  impact.buffer = noiseBuffer(ctx);
+  const filter = ctx.createBiquadFilter();
+  filter.type = "bandpass";
+  filter.frequency.value = kind === "sleigh" ? 4100 : 3200;
+  filter.Q.value = .8;
+  const gain = ctx.createGain();
+  gain.gain.value = intensity * (kind === "sleigh" ? .21 : .10);
+  impact.connect(filter).connect(gain).connect(bus);
+  impact.onended = () => { impact.disconnect(); filter.disconnect(); gain.disconnect(); };
+  impact.start(at);
+}
+
+// A small handful of bells on a moving sleigh, with uneven mechanical strikes.
+function sleigh(ctx, bus, start, strength = .75, count = 3) {
+  for (let i = 0; i < count; i++) {
+    const at = start + i * .115;
+    strike(ctx, bus, at, [1540, 1825, 1680, 1940][i % 4], .85, strength, "sleigh");
+    strike(ctx, bus, at + .024, [2130, 1950, 2370][i % 3], .55, strength * .55, "sleigh");
+  }
+}
+
+function melody(ctx, bus, start, notes, beat, strength) {
+  let time = start;
+  for (const [note, length] of notes) {
+    if (note) strike(ctx, bus, time, NOTE[note], .66 + length * beat * .35, strength);
+    time += length * beat;
+  }
+}
 
 function chime(ctx, bus, name) {
-  const start = ctx.currentTime + .015;
-  for (const [frequency, offset, duration] of cues[name]) {
-    const at = start + offset;
-    // A restrained, bell-like fundamental with two quickly decaying overtones.
-    for (const [ratio, level, decay] of [[1, .24, 1], [2.01, .045, .55], [3.02, .018, .32]]) {
-      const oscillator = ctx.createOscillator();
-      const envelope = ctx.createGain();
-      const end = at + duration * decay;
-      oscillator.type = "sine";
-      oscillator.frequency.value = frequency * ratio;
-      envelope.gain.setValueAtTime(.0001, at);
-      envelope.gain.exponentialRampToValueAtTime(level, at + .012);
-      envelope.gain.exponentialRampToValueAtTime(.0001, end);
-      oscillator.connect(envelope);
-      envelope.connect(bus);
-      oscillator.onended = () => { oscillator.disconnect(); envelope.disconnect(); };
-      oscillator.start(at);
-      oscillator.stop(end + .02);
-    }
+  const start = ctx.currentTime + .018;
+  switch (name) {
+    case "welcome":
+      // Opening phrase of the chorus of Jingle Bells (1857, public domain).
+      sleigh(ctx, bus, start, .7, 3);
+      melody(ctx, bus, start + .22, [
+        ["E5", 1], ["E5", 1], ["E5", 2],
+        ["E5", 1], ["E5", 1], ["E5", 2],
+        ["E5", 1], ["G5", 1], ["C5", 1.5], ["D5", .5], ["E5", 2],
+      ], .205, .67);
+      sleigh(ctx, bus, start + 1.84, .48, 3);
+      return 3300;
+    case "navigation":
+      sleigh(ctx, bus, start, .72, 3);
+      return 650;
+    case "discovery":
+      // Traditional We Wish You a Merry Christmas opening phrase.
+      melody(ctx, bus, start, [["G4", 1], ["C5", 1], ["C5", .5], ["D5", .5], ["C5", .5], ["B4", .5], ["A4", 1.5]], .15, .65);
+      return 1300;
+    case "sparkle":
+      strike(ctx, bus, start, NOTE.C5, 1.35, .8);
+      strike(ctx, bus, start + .11, NOTE.G5, 1.15, .65);
+      sleigh(ctx, bus, start + .12, .48, 2);
+      return 1000;
+    default:
+      return 650;
   }
 }
 
@@ -37,15 +100,14 @@ export default function ChristmasSound() {
   const audio = useRef(null);
   const active = useRef(false);
   const generation = useRef(0);
-  const lastSound = useRef(0);
+  const nextSoundAt = useRef(0);
 
   const play = (name) => {
     const engine = audio.current;
     if (!active.current || !engine || engine.ctx.state !== "running" || document.hidden) return;
     const now = performance.now();
-    if (now - lastSound.current < 650) return;
-    lastSound.current = now;
-    chime(engine.ctx, engine.bus, name);
+    if (now < nextSoundAt.current) return;
+    nextSoundAt.current = now + chime(engine.ctx, engine.bus, name);
   };
 
   async function toggle() {
@@ -58,6 +120,8 @@ export default function ChristmasSound() {
         engine.bus.gain.cancelScheduledValues(engine.ctx.currentTime);
         engine.bus.gain.setTargetAtTime(0, engine.ctx.currentTime, .015);
       }
+      audio.current = null;
+      if (engine && engine.ctx.state !== "closed") engine.ctx.close().catch(() => {});
       return;
     }
     const token = ++generation.current;
@@ -79,8 +143,7 @@ export default function ChristmasSound() {
       engine.bus.gain.setTargetAtTime(.075, engine.ctx.currentTime, .02);
       active.current = true;
       setEnabled(true);
-      lastSound.current = performance.now();
-      chime(engine.ctx, engine.bus, "welcome");
+      nextSoundAt.current = performance.now() + chime(engine.ctx, engine.bus, "welcome");
     } catch {
       if (token === generation.current) {
         active.current = false;
@@ -103,7 +166,7 @@ export default function ChristmasSound() {
       const engine = audio.current;
       if (!engine || engine.ctx.state === "closed") return;
       engine.bus.gain.cancelScheduledValues(engine.ctx.currentTime);
-      engine.bus.gain.setTargetAtTime(document.hidden || !active.current ? 0 : .075, engine.ctx.currentTime, .015);
+      engine.bus.gain.setTargetAtTime(document.hidden || !active.current ? 0 : VOLUME, engine.ctx.currentTime, .015);
     };
     document.addEventListener("click", onClick, true);
     document.addEventListener("visibilitychange", onVisibility);
