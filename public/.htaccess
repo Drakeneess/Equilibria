@@ -1,0 +1,13 @@
+# Static Vite SPA routing for Hostinger / LiteSpeed.
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Keep real assets and directories accessible without rewriting them.
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Direct access and reloads of the React Router routes.
+  RewriteRule ^(?:legal|privacidad|terminos|eventos/[^/]+)/?$ index.html [L]
+</IfModule>
