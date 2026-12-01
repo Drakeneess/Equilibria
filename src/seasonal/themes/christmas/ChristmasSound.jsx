@@ -19,7 +19,7 @@ function noiseBuffer(ctx) {
 function strike(ctx, bus, at, frequency, duration, intensity = 1, kind = "bell") {
   const modes = kind === "sleigh"
     ? [[1, .16, .13], [1.27, .12, .075], [1.64, .10, .085], [2.12, .08, .06], [2.83, .045, .042]]
-    : [[1, .30, .78], [2, .065, .42], [2.39, .10, .32], [3.01, VOLUME, .28], [4.18, .032, .15], [5.43, .022, .09]];
+    : [[1, .30, .78], [2, .065, .42], [2.39, .10, .32], [3.01, .075, .28], [4.18, .032, .15], [5.43, .022, .09]];
   for (const [ratio, amplitude, ring] of modes) {
     const end = at + Math.max(.045, duration * ring);
     const oscillator = ctx.createOscillator();
@@ -76,7 +76,7 @@ function chime(ctx, bus, name) {
         ["E5", 1], ["G5", 1], ["C5", 1.5], ["D5", .5], ["E5", 2],
       ], .205, .67);
       sleigh(ctx, bus, start + 1.84, .48, 3);
-      return 3300;
+      return 3650;
     case "navigation":
       sleigh(ctx, bus, start, .72, 3);
       return 650;
@@ -140,7 +140,7 @@ export default function ChristmasSound() {
       await engine.ctx.resume();
       if (token !== generation.current || audio.current !== engine) return;
       engine.bus.gain.cancelScheduledValues(engine.ctx.currentTime);
-      engine.bus.gain.setTargetAtTime(.075, engine.ctx.currentTime, .02);
+      engine.bus.gain.setTargetAtTime(VOLUME, engine.ctx.currentTime, .02);
       active.current = true;
       setEnabled(true);
       nextSoundAt.current = performance.now() + chime(engine.ctx, engine.bus, "welcome");
