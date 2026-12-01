@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 // Each strike has a metallic transient and inharmonic resonances, rather than a UI beep.
 const NOTE = { C5: 523.251, D5: 587.330, E5: 659.255, F5: 698.456, G5: 783.991, A4: 440, B4: 493.883, G4: 391.995 };
 const VOLUME = .24;
+const TEMPO = { welcome: 110, discovery: 104 };
+const beatSeconds = (bpm) => 60 / bpm;
 
 function noiseBuffer(ctx) {
   const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * .045), ctx.sampleRate);
@@ -50,45 +52,58 @@ function strike(ctx, bus, at, frequency, duration, intensity = 1, kind = "bell")
 // A small handful of bells on a moving sleigh, with uneven mechanical strikes.
 function sleigh(ctx, bus, start, strength = .75, count = 3) {
   for (let i = 0; i < count; i++) {
-    const at = start + i * .115;
+    const at = start + i * .19;
     strike(ctx, bus, at, [1540, 1825, 1680, 1940][i % 4], .85, strength, "sleigh");
     strike(ctx, bus, at + .024, [2130, 1950, 2370][i % 3], .55, strength * .55, "sleigh");
   }
 }
 
-function melody(ctx, bus, start, notes, beat, strength) {
+function melody(ctx, bus, start, notes, bpm, strength) {
+  const beat = beatSeconds(bpm);
   let time = start;
+  let tail = start;
   for (const [note, length] of notes) {
-    if (note) strike(ctx, bus, time, NOTE[note], .66 + length * beat * .35, strength);
+    const duration = .58 + length * beat * .85;
+    if (note) {
+      strike(ctx, bus, time, NOTE[note], duration, strength);
+      tail = Math.max(tail, time + duration * .78 + .02);
+    }
     time += length * beat;
   }
+  return { end: time, tail: Math.max(time, tail) };
+}
+
+function cooldown(ctx, end) {
+  return Math.ceil((end - ctx.currentTime + .12) * 1000);
 }
 
 function chime(ctx, bus, name) {
   const start = ctx.currentTime + .018;
   switch (name) {
-    case "welcome":
+    case "welcome": {
       // Opening phrase of the chorus of Jingle Bells (1857, public domain).
       sleigh(ctx, bus, start, .7, 3);
-      melody(ctx, bus, start + .22, [
+      const phrase = melody(ctx, bus, start + .48, [
         ["E5", 1], ["E5", 1], ["E5", 2],
         ["E5", 1], ["E5", 1], ["E5", 2],
         ["E5", 1], ["G5", 1], ["C5", 1.5], ["D5", .5], ["E5", 2],
-      ], .205, .67);
-      sleigh(ctx, bus, start + 1.84, .48, 3);
-      return 3650;
+      ], TEMPO.welcome, .67);
+      sleigh(ctx, bus, phrase.end + .05, .48, 2);
+      return cooldown(ctx, Math.max(phrase.tail, phrase.end + .42));
+    }
     case "navigation":
       sleigh(ctx, bus, start, .72, 3);
-      return 650;
-    case "discovery":
+      return 820;
+    case "discovery": {
       // Traditional We Wish You a Merry Christmas opening phrase.
-      melody(ctx, bus, start, [["G4", 1], ["C5", 1], ["C5", .5], ["D5", .5], ["C5", .5], ["B4", .5], ["A4", 1.5]], .15, .65);
-      return 1300;
+      const phrase = melody(ctx, bus, start, [["G4", 1], ["C5", 1], ["C5", .5], ["D5", .5], ["C5", .5], ["B4", .5], ["A4", 1.5]], TEMPO.discovery, .65);
+      return cooldown(ctx, phrase.tail);
+    }
     case "sparkle":
       strike(ctx, bus, start, NOTE.C5, 1.35, .8);
-      strike(ctx, bus, start + .11, NOTE.G5, 1.15, .65);
-      sleigh(ctx, bus, start + .12, .48, 2);
-      return 1000;
+      strike(ctx, bus, start + .22, NOTE.G5, 1.15, .65);
+      sleigh(ctx, bus, start + .25, .48, 2);
+      return 1350;
     default:
       return 650;
   }
