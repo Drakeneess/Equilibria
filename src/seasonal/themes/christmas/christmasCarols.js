@@ -1,0 +1,407 @@
+// Traditional melodies in the public domain; original short bell arrangements.
+export const NOTE = Object.freeze({"C4":261.626,"D4":293.665,"E4":329.628,"F4":349.228,"F#4":369.994,"G4":391.995,"A4":440,"B4":493.883,"C5":523.251,"D5":587.33,"E5":659.255,"F5":698.456,"G5":783.991});
+export const CAROLS = [
+  {
+    "id": "jingle-bells",
+    "bpm": 110,
+    "notes": [
+      [
+        "E5",
+        1
+      ],
+      [
+        "E5",
+        1
+      ],
+      [
+        "E5",
+        2
+      ],
+      [
+        "E5",
+        1
+      ],
+      [
+        "E5",
+        1
+      ],
+      [
+        "E5",
+        2
+      ],
+      [
+        "E5",
+        1
+      ],
+      [
+        "G5",
+        1
+      ],
+      [
+        "C5",
+        1.5
+      ],
+      [
+        "D5",
+        0.5
+      ],
+      [
+        "E5",
+        2
+      ]
+    ]
+  },
+  {
+    "id": "we-wish-you",
+    "bpm": 104,
+    "notes": [
+      [
+        "G4",
+        1
+      ],
+      [
+        "C5",
+        1
+      ],
+      [
+        "C5",
+        0.5
+      ],
+      [
+        "D5",
+        0.5
+      ],
+      [
+        "C5",
+        0.5
+      ],
+      [
+        "B4",
+        0.5
+      ],
+      [
+        "A4",
+        2
+      ],
+      [
+        "A4",
+        1
+      ],
+      [
+        "D5",
+        1
+      ],
+      [
+        "D5",
+        0.5
+      ],
+      [
+        "E5",
+        0.5
+      ],
+      [
+        "D5",
+        0.5
+      ],
+      [
+        "C5",
+        0.5
+      ],
+      [
+        "B4",
+        2
+      ]
+    ]
+  },
+  {
+    "id": "silent-night",
+    "bpm": 100,
+    "notes": [
+      [
+        "G4",
+        1.5
+      ],
+      [
+        "A4",
+        0.5
+      ],
+      [
+        "G4",
+        1
+      ],
+      [
+        "E4",
+        3
+      ],
+      [
+        "G4",
+        1.5
+      ],
+      [
+        "A4",
+        0.5
+      ],
+      [
+        "G4",
+        1
+      ],
+      [
+        "E4",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "deck-the-halls",
+    "bpm": 110,
+    "notes": [
+      [
+        "G5",
+        1.5
+      ],
+      [
+        "F5",
+        0.5
+      ],
+      [
+        "E5",
+        1
+      ],
+      [
+        "D5",
+        1
+      ],
+      [
+        "C5",
+        1
+      ],
+      [
+        "D5",
+        1
+      ],
+      [
+        "E5",
+        1
+      ],
+      [
+        "C5",
+        1
+      ],
+      [
+        "D5",
+        0.5
+      ],
+      [
+        "E5",
+        0.5
+      ],
+      [
+        "F5",
+        0.5
+      ],
+      [
+        "D5",
+        0.5
+      ],
+      [
+        "E5",
+        1
+      ],
+      [
+        "D5",
+        0.5
+      ],
+      [
+        "C5",
+        0.5
+      ],
+      [
+        "B4",
+        1
+      ],
+      [
+        "C5",
+        1
+      ]
+    ]
+  },
+  {
+    "id": "joy-to-the-world",
+    "bpm": 108,
+    "notes": [
+      [
+        "C5",
+        1.5
+      ],
+      [
+        "B4",
+        0.5
+      ],
+      [
+        "A4",
+        1
+      ],
+      [
+        "G4",
+        2
+      ],
+      [
+        "F4",
+        1.5
+      ],
+      [
+        "E4",
+        0.5
+      ],
+      [
+        "D4",
+        1
+      ],
+      [
+        "C4",
+        2
+      ]
+    ]
+  },
+  {
+    "id": "o-christmas-tree",
+    "bpm": 104,
+    "notes": [
+      [
+        "G4",
+        1
+      ],
+      [
+        "C5",
+        1.5
+      ],
+      [
+        "C5",
+        0.5
+      ],
+      [
+        "C5",
+        1
+      ],
+      [
+        "D5",
+        1
+      ],
+      [
+        "E5",
+        1.5
+      ],
+      [
+        "E5",
+        0.5
+      ],
+      [
+        "E5",
+        1
+      ],
+      [
+        "D5",
+        0.5
+      ],
+      [
+        "E5",
+        0.5
+      ],
+      [
+        "F5",
+        1
+      ],
+      [
+        "B4",
+        1
+      ],
+      [
+        "D5",
+        1
+      ],
+      [
+        "C5",
+        2
+      ]
+    ]
+  },
+  {
+    "id": "god-rest-ye-merry-gentlemen",
+    "bpm": 106,
+    "notes": [
+      [
+        "E4",
+        1
+      ],
+      [
+        "E4",
+        1
+      ],
+      [
+        "B4",
+        1
+      ],
+      [
+        "B4",
+        1
+      ],
+      [
+        "A4",
+        1
+      ],
+      [
+        "G4",
+        1
+      ],
+      [
+        "F#4",
+        1
+      ],
+      [
+        "E4",
+        1
+      ],
+      [
+        "D4",
+        1
+      ],
+      [
+        "E4",
+        1
+      ],
+      [
+        "F#4",
+        1
+      ],
+      [
+        "G4",
+        1
+      ],
+      [
+        "A4",
+        1
+      ],
+      [
+        "B4",
+        2
+      ]
+    ]
+  }
+];
+
+// A shuffled bag guarantees every carol is heard before any repeats.
+export function nextCarol(rotation, random = Math.random) {
+  if (!rotation.remaining.length) {
+    rotation.remaining = CAROLS.map((_, i) => i);
+    for (let i = rotation.remaining.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [rotation.remaining[i], rotation.remaining[j]] = [rotation.remaining[j], rotation.remaining[i]];
+    }
+    if (rotation.remaining[0] === rotation.last && rotation.remaining.length > 1) {
+      [rotation.remaining[0], rotation.remaining[1]] = [rotation.remaining[1], rotation.remaining[0]];
+    }
+  }
+  const index = rotation.remaining.shift();
+  rotation.last = index;
+  return CAROLS[index];
+}
