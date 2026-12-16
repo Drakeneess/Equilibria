@@ -401,3 +401,27 @@ body.season-new-year{background-color:#e8eaf2}
 }
 .season-new-year .event-memory-year span{font-size:.49rem;letter-spacing:.09em}
 .season-new-year .event-memory-year time{font-size:.98rem}
+
+/* Signature asymmetric Art Deco portrait frame, replacing the closed gold frame. */
+.season-new-year .ceo-container .ceo-image-wrapper{
+ border:1px solid #e8c66c66;outline:none;
+ border-radius:12px 42px 12px 42px;
+ box-shadow:0 18px 42px #080e2266;
+}
+.season-new-year .ceo-container .ceo-image-wrapper:hover{
+ outline:none;box-shadow:0 18px 42px #080e2266,0 0 22px #e8c66c22;
+}
+.season-new-year .ceo-container .ceo-image-area::after{
+ inset:-10px;z-index:4;
+ background:
+ linear-gradient(90deg,#a8782b,#fff1b6,#d4a447) top left/72% 4px,
+ linear-gradient(180deg,#fff1b6,#b18130) top left/4px 46%,
+ linear-gradient(90deg,#e8c66c,#fff1b6) left 12px top 10px/43% 1px,
+ linear-gradient(180deg,#e8c66c,#fff1b6) left 12px top 10px/1px 30%,
+ linear-gradient(270deg,#a8782b,#fff1b6,#d4a447) bottom right/58% 5px,
+ linear-gradient(0deg,#fff1b6,#b18130) bottom right/5px 64%,
+ linear-gradient(270deg,#e8c66c,#fff1b6) right 12px bottom 10px/35% 1px,
+ linear-gradient(0deg,#e8c66c,#fff1b6) right 12px bottom 10px/1px 40%;
+ background-repeat:no-repeat;filter:drop-shadow(0 0 3px #d4a44766);
+}
+@media(max-width:600px){.season-new-year .ceo-container .ceo-image-area::after{inset:-4px}}
