@@ -91,3 +91,26 @@ body.season-new-year {
 [data-aurora-visible=false] .aurora-greeting,[data-aurora-visible=false] .aurora-greeting::before{animation-play-state:paused}
 @media(max-width:768px){.season-new-year .stage-hero .hero-overlay{padding-bottom:130px}.aurora-scene--hero+.aurora-greeting{bottom:70px}}
 @media(prefers-reduced-motion:reduce){.aurora-scene--hero+.aurora-greeting{animation:none;transition:none;transform:translateX(-50%)}.aurora-scene--hero+.aurora-greeting::before{animation:none}}
+
+/* Greeting participates in the flex layout, above the brand panel. */
+.season-new-year .stage-hero{max-height:none}
+.season-new-year .stage-hero .hero-overlay{padding-bottom:0}
+.season-new-year .aurora-greeting--hero{
+ order:-1;position:relative;z-index:4;inset:auto;
+ width:max-content;max-width:100%;box-sizing:border-box;
+ border-radius:999px;border:1px solid #d4af37;
+ font-size:clamp(.7rem,1.5vw,1rem);white-space:normal;
+ pointer-events:none;overflow:hidden;isolation:isolate;
+ transform:translate3d(calc(var(--ax,0px)*1.8),calc(var(--ay,0px)*1.8),0) perspective(700px) rotateY(var(--arx,0deg)) rotateX(var(--ary,0deg));
+ transition:transform .35s ease-out;
+ animation:aurora-badge-float 4s ease-in-out infinite;
+ box-shadow:0 6px 22px #10182d66,0 0 14px #e4c77d33;
+}
+.season-new-year .aurora-greeting--hero::before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(115deg,transparent 25%,#f2d88e38 48%,transparent 70%);
+ background-size:250% 100%;animation:aurora-badge-shine 5s ease-in-out infinite;
+}
+@media(max-width:768px){.season-new-year .aurora-greeting--hero{padding:8px 14px;letter-spacing:.06em}}
+@media(prefers-reduced-motion:reduce){.season-new-year .aurora-greeting--hero{animation:none;transition:none;transform:none}.season-new-year .aurora-greeting--hero::before{animation:none}}
+.season-new-year [data-aurora-visible=false] .aurora-greeting--hero,.season-new-year [data-aurora-visible=false] .aurora-greeting--hero::before{animation-play-state:paused}
