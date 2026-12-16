@@ -1,12 +1,55 @@
-import {useEffect,useState} from "react";
+import {useEffect,useState,useRef} from "react";
 import {createPortal} from "react-dom";
 const targets=[["hero",".stage-hero"],["nav",".navbar-container"],["trust",".trustbar-container"],["ceo",".ceo-header"],["services",".services-header"],["technology",".technology-header"],["about",".about-header"],["events",".event-header"],["contact",".contact-header"],["promo",".promo-header"],["footer",".footer"]];
-function Firework({x,y,delay,tone}) {
- return <svg className="aurora-firework" viewBox="0 0 200 200" style={{left:x+"%",top:y+"%","--tone":tone,animationDelay:delay+"s"}}>{Array.from({length:24},(_,i)=><g key={i} transform={"rotate("+i*15+" 100 100)"}><path d={"M100 "+(20+i%3*9)+" L100 "+(53+i%4*5)} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/><circle cx="100" cy={10+i%4*6} r="1.8" fill="currentColor"/></g>)}</svg>;
+function Fireworks(){
+ const ref=useRef(null);
+ useEffect(()=>{
+  const canvas=ref.current, ctx=canvas.getContext("2d");
+  if(!ctx)return;
+  const motion=matchMedia("(prefers-reduced-motion: reduce)");
+  const colors=["#f2d88e","#bda7d8","#9de0d2","#fff4dc"];
+  let w=0,h=0,frame=0,last=0,next=0,visible=false,particles=[],rocket=null;
+  const random=(a,b)=>a+Math.random()*(b-a);
+  const resize=()=>{const d=Math.min(devicePixelRatio||1,1.5);w=canvas.clientWidth;h=canvas.clientHeight;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);particles=[];rocket=null;next=0;};
+  const burst=(r)=>{
+   const count=w<768?24:48, speed=Math.min(w,h)*.19;
+   for(let i=0;i<count;i++){
+    const angle=(i/count)*Math.PI*2+random(-.1,.1),v=speed*random(.45,1.3);
+    particles.push({x:r.x,y:r.y,vx:Math.cos(angle)*v,vy:Math.sin(angle)*v,life:random(.65,1.5),age:0,color:r.color});
+   }
+  };
+  const tick=t=>{
+   frame=0;if(!visible||document.hidden||motion.matches)return;
+   const dt=last?Math.min((t-last)/1000,.05):0;last=t;
+   ctx.clearRect(0,0,w,h);
+   if(!rocket&&t>=next&&w&&h){
+    const x=w*(Math.random()<.5?random(.08,.28):random(.72,.92));
+    rocket={x,y:h*.95,target:h*random(.15,.55),color:colors[Math.floor(Math.random()*colors.length)]};
+    next=t+random(1800,3400);
+   }
+   if(rocket){
+    const r=rocket,old=r.y;r.y-=h*.85*dt;
+    ctx.globalAlpha=.8;ctx.strokeStyle=r.color;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(r.x,old+8);ctx.lineTo(r.x,r.y);ctx.stroke();
+    if(r.y<=r.target){burst(r);rocket=null;}
+   }
+   for(let i=particles.length-1;i>=0;i--){
+    const p=particles[i];p.age+=dt;if(p.age>=p.life){particles.splice(i,1);continue;}
+    const x=p.x,y=p.y;p.vx*=Math.exp(-1.1*dt);p.vy=p.vy*Math.exp(-1.1*dt)+h*.10*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+    ctx.globalAlpha=.8*(1-p.age/p.life);ctx.strokeStyle=p.color;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x-p.vx*.035,y-p.vy*.035);ctx.lineTo(p.x,p.y);ctx.stroke();
+   }
+   ctx.globalAlpha=1;frame=requestAnimationFrame(tick);
+  };
+  const sync=()=>{if(visible&&!document.hidden&&!motion.matches){if(!frame){last=0;frame=requestAnimationFrame(tick);}}else{cancelAnimationFrame(frame);frame=0;last=0;particles=[];rocket=null;next=0;ctx.clearRect(0,0,w,h);}};
+  const ro=new ResizeObserver(resize);ro.observe(canvas);resize();
+  const io=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();});io.observe(canvas);
+  document.addEventListener("visibilitychange",sync);motion.addEventListener("change",sync);
+  return()=>{cancelAnimationFrame(frame);ro.disconnect();io.disconnect();document.removeEventListener("visibilitychange",sync);motion.removeEventListener("change",sync);};
+ },[]);
+ return <canvas ref={ref} aria-hidden="true" style={{position:"absolute",inset:0,width:"100%",height:"100%",pointerEvents:"none"}}/>;
 }
 function Scene({type}){
  const large=type==="hero"||type==="footer";
- return <><div className={"aurora-scene aurora-scene--"+type} aria-hidden="true"><div className="aurora-back"/><div className="aurora-mid">{large&&<><Firework x={16} y={25} delay={-2} tone="#e7c778"/><Firework x={83} y={30} delay={-4} tone="#bda7d8"/><Firework x={70} y={76} delay={-6} tone="#9de0d2"/></>}</div><div className="aurora-front">{Array.from({length:large?32:12},(_,i)=><i key={i} style={{left:(i%2?3+i*7%14:83+i*7%14)+"%",top:(i*31%90+5)+"%","--tone":["#e7c778","#bda7d8","#9de0d2"][i%3],animationDelay:-i*.37+"s",rotate:i*37+"deg"}}/>)}</div></div>{large&&<div className="aurora-greeting">{type==="hero"?"2027 · Un nuevo año en equilibrio":"Feliz Año Nuevo · 2027"}</div>}{!large&&type!=="nav"&&<div className="aurora-rule" aria-hidden="true"><span>✦</span></div>}</>;
+ return <><div className={"aurora-scene aurora-scene--"+type} aria-hidden="true"><div className="aurora-back"/><div className="aurora-mid">{large&&<><Fireworks/></>}</div><div className="aurora-front">{Array.from({length:large?32:12},(_,i)=><i key={i} style={{left:(i%2?3+i*7%14:83+i*7%14)+"%",top:(i*31%90+5)+"%","--tone":["#e7c778","#bda7d8","#9de0d2"][i%3],animationDelay:-i*.37+"s",rotate:i*37+"deg"}}/>)}</div></div>{large&&<div className="aurora-greeting">{type==="hero"?"2027 · Un nuevo año en equilibrio":"Feliz Año Nuevo · 2027"}</div>}{!large&&type!=="nav"&&<div className="aurora-rule" aria-hidden="true"><span>✦</span></div>}</>;
 }
 export default function AuroraTheme(){
  const [nodes,setNodes]=useState([]);
