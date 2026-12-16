@@ -303,3 +303,26 @@ body.season-new-year{background-color:#e8eaf2}
 .season-new-year :is(.services .embla__slide,.our-technology .mag-card):nth-child(even)::after{background-position:top 5px left 5px,bottom 5px right 5px;animation-delay:-1.7s;background-size:29px 29px,35px 35px}
 @keyframes aurora-card-glow{from{opacity:.75}to{opacity:1;filter:drop-shadow(0 0 2px #80530d) drop-shadow(0 0 6px #ffe6a5)}}
 @media(prefers-reduced-motion:reduce){.season-new-year :is(.services .embla__slide,.our-technology .mag-card)::after{animation:none}}
+
+/* Fine metallic frames: corner flourishes and a restrained moving highlight. */
+.season-new-year :is(.services .embla__slide,.our-technology .mag-card)::before{
+ content:"";position:absolute;inset:3px;z-index:7;pointer-events:none;border-radius:inherit;
+ border:1px solid #e8c66c99;
+ box-shadow:inset 0 0 0 1px #fff0b32b,inset 0 0 12px #d5a33722;
+ background:
+ linear-gradient(90deg,#fff3bb,#c99432) top left/24px 2px,
+ linear-gradient(180deg,#fff3bb,#c99432) top left/2px 24px,
+ linear-gradient(270deg,#fff3bb,#c99432) top right/24px 2px,
+ linear-gradient(180deg,#fff3bb,#c99432) top right/2px 24px,
+ linear-gradient(90deg,#fff3bb,#c99432) bottom left/24px 2px,
+ linear-gradient(0deg,#fff3bb,#c99432) bottom left/2px 24px,
+ linear-gradient(270deg,#fff3bb,#c99432) bottom right/24px 2px,
+ linear-gradient(0deg,#fff3bb,#c99432) bottom right/2px 24px;
+ background-repeat:no-repeat;
+ transition:box-shadow .35s,border-color .35s;
+}
+.season-new-year :is(.services .embla__slide,.our-technology .mag-card):is(:hover,:focus-within)::before{
+ border-color:#fff0b3;
+ box-shadow:inset 0 0 0 1px #fff0b355,inset 0 0 14px #e8c66c44,0 0 8px #e8c66c66;
+}
+@media(prefers-reduced-motion:reduce){.season-new-year :is(.services .embla__slide,.our-technology .mag-card)::before{transition:none}}
