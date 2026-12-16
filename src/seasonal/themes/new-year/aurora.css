@@ -144,3 +144,24 @@ body.season-new-year {
 .season-new-year .aurora-scene:not(.aurora-scene--hero):not(.aurora-scene--footer):not(.aurora-scene--trust) .aurora-back{
  opacity:.65;
 }
+
+/* Midnight glass footer: preserve contrast throughout nested surfaces. */
+.season-new-year .footer{padding:3.5rem 1rem 2rem;color:#fff4dc}
+.season-new-year .footer .footer-shell{z-index:3;background:linear-gradient(135deg,#202a40ed,#302740ed);border:1px solid #e4c77d55;box-shadow:0 24px 60px #080d1c66,inset 0 1px 0 #ffffff16}
+.season-new-year .footer .footer-col{background:linear-gradient(145deg,#ffffff0e,#ffffff05);border:1px solid #e4c77d26;box-shadow:0 12px 24px #080d1c26}
+.season-new-year .footer :is(.footer-brand p,.footer-col p,.footer-col li){color:#eee9e1}
+.season-new-year .footer .footer-bottom p{color:#c9c6d3}
+.season-new-year .footer :is(.footer-brand,.footer-legal){border-color:#e4c77d30}
+.season-new-year .footer .footer-legal span{color:#b9a36e}
+.season-new-year .footer :is(.footer-icon,.footer-socials a){background:#e4c77d12;border:1px solid #e4c77d40;color:#f2d88e;box-shadow:none}
+.season-new-year .footer .footer-hours svg{color:#e4c77d}
+.season-new-year .footer .open-status{background:#10182d99;border-color:#ffffff20}
+.season-new-year .footer .open-status.open strong{color:#9de0d2}
+.season-new-year .footer .open-status.closed strong{color:#f0b4b4}
+.season-new-year .footer .open-status.open .status-dot{background:#9de0d2}
+.season-new-year .footer .open-status.closed .status-dot{background:#f0b4b4}
+.season-new-year .footer .footer-socials a:hover{background:#e4c77d;color:#192239;box-shadow:0 0 18px #e4c77d44}
+.season-new-year .footer :is(.footer-legal a,.footer-info-item a):hover{color:#fff}
+.season-new-year .footer .aurora-greeting{width:max-content;max-width:100%;box-sizing:border-box;margin:24px auto 0;border:1px solid #d4af37;border-radius:999px;padding:12px 24px;transform:translate3d(var(--ax,0px),var(--ay,0px),0);transition:transform .35s ease-out;animation:aurora-badge-float 4s ease-in-out infinite;box-shadow:0 0 20px #e4c77d22}
+@media(max-width:640px){.season-new-year .footer{padding:2.5rem .85rem 1.5rem}}
+@media(prefers-reduced-motion:reduce){.season-new-year .footer .aurora-greeting{animation:none;transform:none;transition:none}}
