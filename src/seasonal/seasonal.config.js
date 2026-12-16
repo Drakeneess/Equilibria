@@ -1,6 +1,6 @@
 export const seasonalConfig = {
   enabled: true,
-  previewTheme: "new-year",
+  previewTheme: null,
   fallbackTheme: null,
   // Christmas 2026: December 1–26 inclusive, Bolivia (UTC-04:00).
   schedule: [
