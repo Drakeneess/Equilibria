@@ -240,3 +240,14 @@ body.season-new-year{
 .season-new-year .aurora-front i:nth-child(7n){width:28px;height:28px}
 .season-new-year .aurora-scene--nav .aurora-front i{scale:.55}
 .season-new-year .aurora-scene--trust .aurora-front i{scale:.7}
+
+/* Metallic gold motifs, with animated specular highlights. */
+.season-new-year .aurora-front i:nth-child(n){
+ background:linear-gradient(125deg,#9e7020 0%,#e4b94e 25%,#fff4bd 43%,#fffbe5 50%,#d5a337 65%,#a97920 100%);
+ background-size:220% 220%;
+ animation:aurora-float 5s ease-in-out infinite alternate,aurora-gold-glint 3.4s ease-in-out infinite;
+}
+.season-new-year .aurora-front{filter:drop-shadow(0 0 2px #d4a43788)}
+.season-new-year .aurora-scene--hero .aurora-front,.season-new-year .aurora-scene--footer .aurora-front{filter:drop-shadow(0 0 4px #ffd76d99)}
+@keyframes aurora-gold-glint{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){.season-new-year .aurora-front i:nth-child(n){animation:none;background-position:50% 50%}}
