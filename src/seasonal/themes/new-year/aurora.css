@@ -290,10 +290,16 @@ body.season-new-year{background-color:#e8eaf2}
 .season-new-year [data-aurora-visible=false] .aurora-front i[data-motif]{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.season-new-year .aurora-front i[data-motif]{animation:none;opacity:1}}
 
-/* Blue Champagne: lighter blue surfaces, retaining midnight hero and footer. */
-.season-new-year :is(.services,.about-container,.ceo-container,.contact){
- background-color:#34496b;
- background-image:var(--ny-grain),var(--ny-dust),radial-gradient(ellipse at 85% 15%,#797fa455,transparent 65%),linear-gradient(135deg,#34496b,#526789);
+
+/* Card-level festive accents, scoped to the New Year theme. */
+.season-new-year :is(.services .embla__slide,.our-technology .mag-card){position:relative;isolation:isolate}
+.season-new-year :is(.services .embla__slide,.our-technology .mag-card)::after{
+ content:"";position:absolute;inset:5px;z-index:8;pointer-events:none;border-radius:inherit;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23ffe5a0' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M16 3v7m0 12v7M3 16h7m12 0h7M7 7l5 5m8 8 5 5M7 25l5-5m8-8 5-5M34 5q16 5 2 12t5 12'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23f2d88e'%3E%3Cpath d='M7 4l4 2-3 7-4-2zM26 12l5 3-4 8-5-3zM14 27l3-3 6 5-3 3z'/%3E%3C/g%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-size:36px 36px,30px 30px;background-position:top 5px right 5px,bottom 5px left 5px;
+ filter:drop-shadow(0 0 2px #80530d) drop-shadow(0 0 4px #eac15b88);
+ animation:aurora-card-glow 4s ease-in-out infinite alternate;
 }
-.season-new-year :is(.services,.about-container,.ceo-container,.contact) :is(.section-title,.services-kicker,.ceo-kicker,.contact-kicker){color:#fff0b8}
-.season-new-year :is(.services-intro,.ceo-intro,.contact-intro){color:#fff}
+.season-new-year :is(.services .embla__slide,.our-technology .mag-card):nth-child(even)::after{background-position:top 5px left 5px,bottom 5px right 5px;animation-delay:-1.7s;background-size:29px 29px,35px 35px}
+@keyframes aurora-card-glow{from{opacity:.75}to{opacity:1;filter:drop-shadow(0 0 2px #80530d) drop-shadow(0 0 6px #ffe6a5)}}
+@media(prefers-reduced-motion:reduce){.season-new-year :is(.services .embla__slide,.our-technology .mag-card)::after{animation:none}}
