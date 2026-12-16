@@ -1,6 +1,5 @@
 import Hero from "../components/Hero/hero";
 import Navbar from "../components/Navbar/navbar";
-import AboutUs from "../components/AboutUs/aboutUs";
 import CEOSection from "../components/CEO/CEOSection";
 import PromoBanner from "../components/PromoBanner/PromoBanner";
 import Services from "../components/Services/Services";
@@ -25,7 +24,6 @@ export default function Home() {
       <CEOSection />
       <Services />
       <OurTechnology />
-      <AboutUs />
       <Blog />
       <Contact />
       <PromoBanner />

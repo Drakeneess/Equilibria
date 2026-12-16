@@ -1,0 +1,427 @@
+/* Aurora 2027: independent seasonal layer */
+body.season-new-year{--color-primary:#9de0d2;--color-secondary:#bda7d8;--color-accent-yellow:#e7c778;background:#f8f7fc}
+.season-new-year [data-aurora]{position:relative;isolation:isolate}
+.aurora-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;border-radius:inherit}
+.aurora-back,.aurora-mid,.aurora-front{position:absolute;inset:0;transition:transform .55s ease-out}
+.aurora-back{z-index:0;background:radial-gradient(ellipse at 12% 20%,#5cc3ad40,transparent 55%),radial-gradient(ellipse at 90% 75%,#bda7d850,transparent 60%);transform:translate(var(--ax,0px),var(--ay,0px))}
+.aurora-mid{z-index:1;transform:translate(calc(var(--ax,0px)*1.5),calc(var(--ay,0px)*1.5))}
+.aurora-front{z-index:2;transform:translate(calc(var(--ax,0px)*2.3),calc(var(--ay,0px)*2.3))}
+.aurora-front i{position:absolute;width:5px;height:12px;border-radius:1px;background:linear-gradient(120deg,var(--tone),#fff9e5,var(--tone));animation:aurora-float 5s ease-in-out infinite alternate;opacity:.8}
+.aurora-firework{position:absolute;width:clamp(110px,23vw,300px);height:auto;color:var(--tone);translate:-50% -50%;animation:aurora-burst 7s ease-in-out infinite;filter:drop-shadow(0 0 6px currentColor)}
+.season-new-year .stage-hero .hero-atmosphere{background:linear-gradient(135deg,#173d46cc,#33294dbb)}
+.season-new-year .stage-hero .hero-overlay{position:relative;z-index:3}
+.season-new-year .stage-hero .aurora-scene{z-index:2}
+.season-new-year .stage-hero .hero-scroll-indicator{z-index:4}
+.aurora-greeting{position:relative;z-index:4;text-align:center;padding:12px 20px;font-weight:700;letter-spacing:.12em;color:#fff2cf;background:linear-gradient(100deg,#173d46,#514367,#173d46);border-block:1px solid #e7c778}
+.aurora-scene--hero+.aurora-greeting{position:absolute;bottom:42px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;border-radius:30px;font-size:clamp(.7rem,1.5vw,1rem)}
+.aurora-rule{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:12px;margin:8px auto;width:min(240px,75%);color:#9b7939}
+.aurora-rule:before,.aurora-rule:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#c9a45c)}
+.aurora-rule:after{rotate:180deg}
+.season-new-year [data-aurora]:not([data-aurora=hero])>:not(.aurora-scene){position:relative;z-index:1}
+.season-new-year .navbar-container{border-bottom:1px solid #e7c778}
+.season-new-year .section-title{color:#514367}
+.season-new-year .section-title:after{background:linear-gradient(90deg,#5cc3ad,#e7c778,#bda7d8)}
+.season-new-year .services{background:linear-gradient(145deg,#f1fbf8,#f5effb)}
+.season-new-year .our-technology{background:linear-gradient(145deg,#f4f0fa,#edf9f7)}
+.season-new-year .footer{background:linear-gradient(130deg,#173d46,#302b4b)}
+.season-new-year .footer .aurora-greeting{margin:16px auto;max-width:90%}
+[data-aurora-visible=false] .aurora-front i,[data-aurora-visible=false] .aurora-firework{animation-play-state:paused}
+@keyframes aurora-float{from{translate:0 -5px;opacity:.45}to{translate:4px 8px;opacity:1}}
+@keyframes aurora-burst{0%,100%{scale:.65;opacity:.15}40%{scale:1;opacity:.85}75%{scale:1.15;opacity:.35}}
+@media(max-width:768px){.aurora-front i:nth-child(even){display:none}.aurora-scene--hero+.aurora-greeting{bottom:24px}.aurora-firework{opacity:.5}}
+@media(prefers-reduced-motion:reduce){.aurora-scene *{animation:none!important;transition:none!important;transform:none}.aurora-firework{opacity:.5}}
+
+/* Midnight celebration palette: seasonal, not a permanent brand change. */
+body.season-new-year {
+ --color-primary:#e4c77d;--color-secondary:#b49755;
+ --color-primary-strong:#a47b2c;--color-secondary-strong:#68528e;
+ --color-accent-green:#176b70;--color-accent-purple:#493477;
+ --color-accent-yellow:#f2d88e;--color-light:#fffaf0;--color-light-alt:#f2eee5;
+ background:#f6f1e7;
+}
+.season-new-year .navbar {background:linear-gradient(115deg,#10182d,#29233e);color:#fff4dc;}
+.season-new-year .navbar-container {border-color:#d4af37;}
+.season-new-year .navbar .nav-link,.season-new-year .navbar .nav-toggle {color:#fff4dc;}
+.season-new-year .navbar .nav-link:hover {color:#f2d88e;}
+.season-new-year .stage-hero .hero-atmosphere {background:radial-gradient(ellipse at 18% 20%,#258e9155,transparent 55%),radial-gradient(ellipse at 85% 65%,#493477aa,transparent 60%),linear-gradient(130deg,#10182ddd,#141a35b8);}
+.season-new-year .stage-hero .hero-title,.season-new-year .stage-hero .hero-description {color:#fff4dc;text-shadow:0 2px 12px #10182d;}
+.season-new-year .hero-btn-primary {background:linear-gradient(115deg,#b58b35,#ffe6a4,#c59b46);color:#182039;border-color:#d4af37;}
+.season-new-year .hero-btn-secondary {color:#fff4dc;border-color:#e4c77d;}
+.season-new-year .aurora-greeting {background:linear-gradient(100deg,#10182d,#493477,#10182d);border-color:#d4af37;}
+.season-new-year .aurora-back {background:radial-gradient(ellipse at 10% 15%,#d4af3733,transparent 55%),radial-gradient(ellipse at 90% 75%,#49347725,transparent 60%);}
+.season-new-year .section-title {color:#302649;}
+.season-new-year .section-title:after {background:linear-gradient(90deg,#a47b2c,#f2d88e,#a47b2c);}
+.season-new-year :is(.services,.about-container,.ceo-container,.contact) {background:linear-gradient(145deg,#fffaf0,#eee5d4);}
+.season-new-year :is(.our-technology,.event-section) {background:linear-gradient(145deg,#f1edf7,#e8eaf2);}
+.season-new-year .trustbar {background:#19223a;color:#fff4dc;}
+.season-new-year .trustbar :is(.trust-item,.trustbar-link) {color:#fff4dc;}
+.season-new-year .footer {background:radial-gradient(ellipse at 85% 15%,#49347780,transparent 60%),linear-gradient(135deg,#10182d,#202943);color:#fff4dc;}
+.season-new-year .footer :is(h2,h3,h4,a) {color:#f2d88e;}
+.season-new-year :is(.service-tab,.carousel-side-control,.mag-side):hover {border-color:#b58b35;}
+.season-new-year .aurora-front i {box-shadow:0 0 5px #d4af3755;}
+
+/* Keep the greeting in the hero flow, clear of the CTA and scroll cue. */
+.season-new-year .stage-hero .hero-overlay{padding-bottom:84px}
+.aurora-scene--hero+.aurora-greeting{bottom:38px;pointer-events:none;max-width:calc(100% - 32px);white-space:normal;box-sizing:border-box}
+.aurora-front i{width:12px;height:12px;border-radius:0;background:var(--tone);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);box-shadow:none}
+.aurora-front i:nth-child(3n){width:6px;height:6px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.aurora-front i:nth-child(5n){width:4px;height:4px;clip-path:circle(50%)}
+.aurora-front i:nth-child(7n){width:17px;height:17px}
+@media(max-width:768px){.season-new-year .stage-hero .hero-overlay{padding-bottom:100px}.aurora-scene--hero+.aurora-greeting{bottom:38px;padding:8px 14px;letter-spacing:.06em}}
+
+/* Floating celebration badge: separate layout from motion. */
+.season-new-year .stage-hero .hero-overlay{padding-bottom:112px}
+.aurora-scene--hero+.aurora-greeting{
+ bottom:76px;
+ transform:translateX(-50%) translate3d(calc(var(--ax,0px)*1.8),calc(var(--ay,0px)*1.8),0) perspective(700px) rotateY(var(--arx,0deg)) rotateX(var(--ary,0deg));
+ transition:transform .35s ease-out;
+ animation:aurora-badge-float 4s ease-in-out infinite;
+ overflow:hidden;
+ isolation:isolate;
+ box-shadow:0 6px 22px #10182d66,0 0 14px #e4c77d33;
+}
+.aurora-scene--hero+.aurora-greeting::before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(115deg,transparent 25%,#f2d88e38 48%,transparent 70%);
+ background-size:250% 100%;
+ animation:aurora-badge-shine 5s ease-in-out infinite;
+}
+@keyframes aurora-badge-float{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes aurora-badge-shine{0%,20%{background-position:150% 0}65%,100%{background-position:-100% 0}}
+[data-aurora-visible=false] .aurora-greeting,[data-aurora-visible=false] .aurora-greeting::before{animation-play-state:paused}
+@media(max-width:768px){.season-new-year .stage-hero .hero-overlay{padding-bottom:130px}.aurora-scene--hero+.aurora-greeting{bottom:70px}}
+@media(prefers-reduced-motion:reduce){.aurora-scene--hero+.aurora-greeting{animation:none;transition:none;transform:translateX(-50%)}.aurora-scene--hero+.aurora-greeting::before{animation:none}}
+
+/* Greeting participates in the flex layout, above the brand panel. */
+.season-new-year .stage-hero{max-height:none}
+.season-new-year .stage-hero .hero-overlay{padding-bottom:0}
+.season-new-year .aurora-greeting--hero{
+ order:-1;position:relative;z-index:4;inset:auto;
+ width:max-content;max-width:100%;box-sizing:border-box;
+ border-radius:999px;border:1px solid #d4af37;
+ font-size:clamp(.7rem,1.5vw,1rem);white-space:normal;
+ pointer-events:none;overflow:hidden;isolation:isolate;
+ transform:translate3d(calc(var(--ax,0px)*1.8),calc(var(--ay,0px)*1.8),0) perspective(700px) rotateY(var(--arx,0deg)) rotateX(var(--ary,0deg));
+ transition:transform .35s ease-out;
+ animation:aurora-badge-float 4s ease-in-out infinite;
+ box-shadow:0 6px 22px #10182d66,0 0 14px #e4c77d33;
+}
+.season-new-year .aurora-greeting--hero::before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(115deg,transparent 25%,#f2d88e38 48%,transparent 70%);
+ background-size:250% 100%;animation:aurora-badge-shine 5s ease-in-out infinite;
+}
+@media(max-width:768px){.season-new-year .aurora-greeting--hero{padding:8px 14px;letter-spacing:.06em}}
+@media(prefers-reduced-motion:reduce){.season-new-year .aurora-greeting--hero{animation:none;transition:none;transform:none}.season-new-year .aurora-greeting--hero::before{animation:none}}
+.season-new-year [data-aurora-visible=false] .aurora-greeting--hero,.season-new-year [data-aurora-visible=false] .aurora-greeting--hero::before{animation-play-state:paused}
+
+/* Compact the top of the festive hero without changing the base theme. */
+.season-new-year .stage-hero{padding-top:4.5rem}
+.season-new-year .aurora-greeting--hero{margin-bottom:-.5rem}
+@media(max-width:768px){.season-new-year .stage-hero{padding-top:4rem}.season-new-year .aurora-greeting--hero{margin-bottom:-.25rem}}
+
+/* Full-width trust bar: seamless atmosphere, compact legal content. */
+.season-new-year .trustbar{position:relative;overflow:hidden;padding:18px 20px;border-block:1px solid #d4af3738;background:linear-gradient(105deg,#19223a,#24243e 50%,#19223a)}
+.season-new-year .trustbar-container{position:relative;z-index:3;gap:8px}
+.aurora-scene--trust .aurora-back{background:radial-gradient(ellipse at 0% 50%,#d4af3726,transparent 38%),radial-gradient(ellipse at 100% 50%,#bda7d82b,transparent 38%);inset:-20px}
+.aurora-scene--trust .aurora-front i{opacity:.65}
+.season-new-year .trustbar .trust-item svg{color:#e4c77d}
+.season-new-year .trustbar .trustbar-link{color:#f2d88e}
+@media(max-width:600px){.season-new-year .trustbar{padding:14px 16px}.aurora-scene--trust .aurora-front{opacity:.35}}
+
+/* Feather ambient light on every edge; never expose a rectangular gradient. */
+.season-new-year .aurora-scene:not(.aurora-scene--hero):not(.aurora-scene--footer) .aurora-back{
+ inset:0;
+ background:radial-gradient(ellipse at 25% 35%,#d4af3726 0%,transparent 65%),radial-gradient(ellipse at 75% 65%,#49347720 0%,transparent 65%);
+ mask-image:linear-gradient(to right,transparent,#000 22%,#000 78%,transparent),linear-gradient(to bottom,transparent,#000 28%,#000 72%,transparent);
+ mask-composite:intersect;
+ -webkit-mask-image:linear-gradient(to right,transparent,#000 22%,#000 78%,transparent),linear-gradient(to bottom,transparent,#000 28%,#000 72%,transparent);
+ -webkit-mask-composite:source-in;
+}
+.season-new-year .aurora-scene--trust .aurora-back{
+ background:none!important;
+}
+.season-new-year .aurora-scene:not(.aurora-scene--hero):not(.aurora-scene--footer):not(.aurora-scene--trust) .aurora-back{
+ opacity:.65;
+}
+
+/* Midnight glass footer: preserve contrast throughout nested surfaces. */
+.season-new-year .footer{padding:3.5rem 1rem 2rem;color:#fff4dc}
+.season-new-year .footer .footer-shell{z-index:3;background:linear-gradient(135deg,#202a40ed,#302740ed);border:1px solid #e4c77d55;box-shadow:0 24px 60px #080d1c66,inset 0 1px 0 #ffffff16}
+.season-new-year .footer .footer-col{background:linear-gradient(145deg,#ffffff0e,#ffffff05);border:1px solid #e4c77d26;box-shadow:0 12px 24px #080d1c26}
+.season-new-year .footer :is(.footer-brand p,.footer-col p,.footer-col li){color:#eee9e1}
+.season-new-year .footer .footer-bottom p{color:#c9c6d3}
+.season-new-year .footer :is(.footer-brand,.footer-legal){border-color:#e4c77d30}
+.season-new-year .footer .footer-legal span{color:#b9a36e}
+.season-new-year .footer :is(.footer-icon,.footer-socials a){background:#e4c77d12;border:1px solid #e4c77d40;color:#f2d88e;box-shadow:none}
+.season-new-year .footer .footer-hours svg{color:#e4c77d}
+.season-new-year .footer .open-status{background:#10182d99;border-color:#ffffff20}
+.season-new-year .footer .open-status.open strong{color:#9de0d2}
+.season-new-year .footer .open-status.closed strong{color:#f0b4b4}
+.season-new-year .footer .open-status.open .status-dot{background:#9de0d2}
+.season-new-year .footer .open-status.closed .status-dot{background:#f0b4b4}
+.season-new-year .footer .footer-socials a:hover{background:#e4c77d;color:#192239;box-shadow:0 0 18px #e4c77d44}
+.season-new-year .footer :is(.footer-legal a,.footer-info-item a):hover{color:#fff}
+.season-new-year .footer .aurora-greeting{width:max-content;max-width:100%;box-sizing:border-box;margin:24px auto 0;border:1px solid #d4af37;border-radius:999px;padding:12px 24px;transform:translate3d(var(--ax,0px),var(--ay,0px),0);transition:transform .35s ease-out;animation:aurora-badge-float 4s ease-in-out infinite;box-shadow:0 0 20px #e4c77d22}
+@media(max-width:640px){.season-new-year .footer{padding:2.5rem .85rem 1.5rem}}
+@media(prefers-reduced-motion:reduce){.season-new-year .footer .aurora-greeting{animation:none;transform:none;transition:none}}
+
+/* Floating midnight navigation; keep the outer fixed wrapper transparent. */
+.season-new-year .navbar{background:transparent;pointer-events:none}
+.season-new-year .navbar-container{background:linear-gradient(120deg,#152036f5,#302642f5);border:1px solid #e4c77d80;box-shadow:0 12px 32px #10182d55,inset 0 1px 0 #ffffff16;isolation:isolate}
+.season-new-year .navbar--visible .navbar-container{pointer-events:auto}
+.season-new-year .navbar-container::before{background:radial-gradient(ellipse at 15% 50%,#9de0d21a,transparent 45%),radial-gradient(ellipse at 85% 50%,#bda7d820,transparent 45%)}
+.season-new-year .navbar-container::after{background:linear-gradient(90deg,transparent,#e4c77d88,transparent)}
+.season-new-year .navbar .nav-brand{background:#ffffff0c;border:1px solid #e4c77d30}
+.season-new-year .navbar .nav-link{color:#fff4dc}
+.season-new-year .navbar .nav-link::before{background:#e4c77d16}
+.season-new-year .navbar .nav-link.active{color:#f2d88e}
+.season-new-year .navbar .nav-link::after{background:#f2d88e;box-shadow:0 0 8px #e4c77d88;width:.85rem;height:2px;border-radius:2px}
+.season-new-year .navbar .nav-cta{background:linear-gradient(115deg,#c5a052,#f2d88e,#d0aa60);color:#192239;box-shadow:0 4px 16px #e4c77d30}
+.season-new-year .navbar .nav-toggle{background:#ffffff12;border:1px solid #e4c77d40}
+.season-new-year .navbar .nav-toggle span{background:#f2d88e}
+.season-new-year .aurora-scene--nav{pointer-events:none;overflow:hidden;border-radius:inherit}
+.season-new-year .aurora-scene--nav .aurora-front{opacity:.45}
+@media(max-width:860px){
+ .season-new-year .navbar-container{overflow:visible}
+ .season-new-year .navbar .nav-links{background:linear-gradient(135deg,#192239,#302642);border-color:#e4c77d60;box-shadow:0 16px 32px #10182d55}
+ .season-new-year .navbar .nav-link::after{width:5px;height:5px}
+}
+@media(prefers-reduced-motion:reduce){.season-new-year .navbar *{transition:none}}
+
+/* Fine, static paper grain and champagne dust; background layers only. */
+body.season-new-year{
+ --ny-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.085'/%3E%3C/svg%3E");
+ --ny-dust:radial-gradient(circle at 13px 19px,#b58b3520 0 1px,transparent 1.6px),radial-gradient(circle at 67px 53px,#bda7d82b 0 .7px,transparent 1.5px);
+ background-image:var(--ny-grain),var(--ny-dust);
+ background-size:160px 160px,113px 97px,149px 131px;
+}
+.season-new-year :is(.services,.about-container,.ceo-container,.contact){
+ background-image:var(--ny-grain),var(--ny-dust),linear-gradient(145deg,#fffaf0,#eee5d4);
+ background-size:160px 160px,113px 97px,149px 131px,cover;
+}
+.season-new-year :is(.our-technology,.event-section){
+ background-image:var(--ny-grain),var(--ny-dust),linear-gradient(145deg,#f1edf7,#e8eaf2);
+ background-size:160px 160px,113px 97px,149px 131px,cover;
+}
+.season-new-year .stage-hero .hero-atmosphere{
+ background-image:var(--ny-grain),radial-gradient(ellipse at 18% 20%,#258e9155,transparent 55%),radial-gradient(ellipse at 85% 65%,#493477aa,transparent 60%),linear-gradient(130deg,#10182ddd,#141a35b8);
+ background-size:160px 160px,cover,cover,cover;
+}
+.season-new-year .footer{
+ background-image:var(--ny-grain),radial-gradient(ellipse at 85% 15%,#49347780,transparent 60%),linear-gradient(135deg,#10182d,#202943);
+ background-size:160px 160px,cover,cover;
+}
+
+/* Stable navigation geometry, independent of decorative layers. */
+.season-new-year .navbar-container{box-sizing:border-box;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);width:min(100%,1120px);gap:1rem;padding:.55rem .85rem;align-items:center}
+.season-new-year .navbar .nav-brand{justify-self:start}
+.season-new-year .navbar .nav-links{justify-self:center;gap:clamp(.25rem,1vw,.85rem);margin:0;padding:0;list-style:none}
+.season-new-year .navbar .nav-actions{justify-self:end;white-space:nowrap}
+.season-new-year .navbar .nav-link{white-space:nowrap;line-height:1.3}
+.season-new-year .navbar .aurora-scene--nav{position:absolute;inset:0;z-index:0;pointer-events:none}
+.season-new-year .navbar .nav-link:hover{color:#f2d88e}
+@media(max-width:860px){.season-new-year .navbar-container{grid-template-columns:1fr auto;gap:.5rem}.season-new-year .navbar .nav-links{justify-self:stretch;gap:.45rem;padding:.75rem}.season-new-year .navbar .nav-actions{grid-column:2}}
+
+/* New Year motifs: radial bursts, curling streamers and metallic confetti. */
+.season-new-year .aurora-front i:nth-child(n){
+ width:22px;height:22px;clip-path:none;border-radius:0;box-shadow:none;
+ background:var(--tone);opacity:.85;
+ mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M16 3v8m0 10v8M3 16h8m10 0h8M7 7l5 5m8 8 5 5M7 25l5-5m8-8 5-5'/%3E%3C/g%3E%3C/svg%3E");mask-size:contain;mask-repeat:no-repeat;mask-position:center;
+}
+.season-new-year .aurora-front i:nth-child(3n){
+ width:15px;height:24px;
+ mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 32'%3E%3Cpath d='M4 2C24 8-7 13 12 19S5 27 15 30' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.season-new-year .aurora-front i:nth-child(5n){
+ width:5px;height:9px;mask-image:none;border-radius:1px;
+ background:linear-gradient(135deg,var(--tone),#e4c77d,var(--tone));
+}
+.season-new-year .aurora-front i:nth-child(7n){width:28px;height:28px}
+.season-new-year .aurora-scene--nav .aurora-front i{scale:.55}
+.season-new-year .aurora-scene--trust .aurora-front i{scale:.7}
+
+/* Metallic gold motifs, with animated specular highlights. */
+.season-new-year .aurora-front i:nth-child(n){
+ background:linear-gradient(125deg,#9e7020 0%,#e4b94e 25%,#fff4bd 43%,#fffbe5 50%,#d5a337 65%,#a97920 100%);
+ background-size:220% 220%;
+ animation:aurora-float 5s ease-in-out infinite alternate,aurora-gold-glint 3.4s ease-in-out infinite;
+}
+.season-new-year .aurora-front{filter:drop-shadow(0 0 2px #d4a43788)}
+.season-new-year .aurora-scene--hero .aurora-front,.season-new-year .aurora-scene--footer .aurora-front{filter:drop-shadow(0 0 4px #ffd76d99)}
+@keyframes aurora-gold-glint{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){.season-new-year .aurora-front i:nth-child(n){animation:none;background-position:50% 50%}}
+
+/* Varied golden celebration silhouettes and independent motion rhythms. */
+.season-new-year .aurora-front i[data-motif="1"]{width:22px;height:22px;mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D'M16%202v8m0%2012v8M2%2016h8m12%200h8M6%206l6%206m8%208%206%206M6%2026l6-6m8-8%206-6'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");border-radius:0px;animation-duration:var(--float-time),var(--glint-time);}
+.season-new-year .aurora-front i[data-motif="2"]{width:15px;height:25px;mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D'M5%202C30%208-8%2014%2018%2020S3%2028%2022%2030'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");border-radius:0px;animation-duration:var(--float-time),var(--glint-time);}
+.season-new-year .aurora-front i[data-motif="3"]{width:24px;height:24px;mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D'M5%2027L12%2012l9%209zM15%208l3-5m5%2010%206-3M24%203l3%202M9%205l-3-3'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");border-radius:0px;animation-duration:var(--float-time),var(--glint-time);}
+.season-new-year .aurora-front i[data-motif="4"]{width:23px;height:23px;mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D'16'%20cy%3D'16'%20r%3D'12'%2F%3E%3Cpath%20d%3D'M16%207v9l5%203M16%204v2M28%2016h-2M16%2028v-2M4%2016h2'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");border-radius:0px;animation-duration:var(--float-time),var(--glint-time);}
+.season-new-year .aurora-front i[data-motif="5"]{width:18px;height:23px;mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D'M10%203h12v8c0%205-3%208-6%208s-6-3-6-8zM16%2019v9m-6%201h12M10%2011h12'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");border-radius:0px;animation-duration:var(--float-time),var(--glint-time);}
+.season-new-year .aurora-front i[data-motif="6"]{width:20px;height:25px;mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D'M4%204l8%206-8%206%208%206-8%206M20%202l8%206-8%206%208%206-8%206'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");border-radius:0px;animation-duration:var(--float-time),var(--glint-time);}
+.season-new-year .aurora-front i[data-motif="7"]{width:26px;height:26px;mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D'16'%20cy%3D'16'%20r%3D'8'%20stroke-dasharray%3D'1%204'%2F%3E%3Ccircle%20cx%3D'16'%20cy%3D'16'%20r%3D'13'%20stroke-dasharray%3D'2%205'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");border-radius:0px;animation-duration:var(--float-time),var(--glint-time);}
+.season-new-year .aurora-front i[data-motif="8"]{width:6px;height:12px;mask-image:none;border-radius:1px;animation-duration:var(--float-time),var(--glint-time);}
+.season-new-year .aurora-front i[data-motif="9"]{width:24px;height:24px;mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D'M16%203l2%2010%2010%203-10%202-2%2011-2-11-11-2%2011-3zM5%204l4%204m15%2015%204%204'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");border-radius:0px;animation-duration:var(--float-time),var(--glint-time);}
+
+.season-new-year .aurora-front i[data-motif]{scale:var(--ornament-scale,1)}
+.season-new-year .aurora-scene--nav .aurora-front i[data-motif]{scale:calc(var(--ornament-scale,1)*.55)}
+.season-new-year .aurora-scene--trust .aurora-front i[data-motif]{scale:calc(var(--ornament-scale,1)*.7)}
+
+/* Midnight sections and higher-contrast golden ornaments. */
+body.season-new-year{background-color:#e8eaf2}
+.season-new-year :is(.services,.about-container,.ceo-container,.contact){
+ background-color:#192239;
+ background-image:var(--ny-grain),var(--ny-dust),radial-gradient(ellipse at 85% 15%,#49347780,transparent 65%),linear-gradient(135deg,#10182d,#202943);
+ background-size:160px 160px,113px 97px,149px 131px,cover,cover;
+}
+.season-new-year :is(.services,.about-container,.ceo-container,.contact) :is(.section-title,.services-kicker,.ceo-kicker,.contact-kicker){color:#f2d88e}
+.season-new-year :is(.services-intro,.ceo-intro,.contact-intro){color:#f0edf5}
+.season-new-year .aurora-front i[data-motif]{
+ background-image:linear-gradient(125deg,#b58122 0%,#f4c34f 24%,#fff6c5 43%,#fffef1 50%,#efbc40 66%,#b58122 100%);
+ animation-name:aurora-float-bright,aurora-gold-glint;
+ opacity:1;
+}
+@keyframes aurora-float-bright{from{translate:0 -5px;opacity:.82}to{translate:4px 8px;opacity:1}}
+.season-new-year .aurora-front{filter:drop-shadow(0 0 1px #91600caa) drop-shadow(0 0 3px #e4b94e99)}
+.season-new-year :is(.services,.ceo-container,.contact,.stage-hero,.footer) .aurora-front{filter:drop-shadow(0 0 2px #ffe5a5bb) drop-shadow(0 0 5px #e4b94e88)}
+.season-new-year .aurora-front i[data-motif]{scale:calc(var(--ornament-scale,1)*1.2)}
+.season-new-year .aurora-scene--nav .aurora-front i[data-motif]{scale:calc(var(--ornament-scale,1)*.65)}
+.season-new-year .aurora-scene--trust .aurora-front i[data-motif]{scale:calc(var(--ornament-scale,1)*.85)}
+.season-new-year [data-aurora-visible=false] .aurora-front i[data-motif]{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.season-new-year .aurora-front i[data-motif]{animation:none;opacity:1}}
+
+
+/* Card-level festive accents, scoped to the New Year theme. */
+.season-new-year :is(.services .embla__slide,.our-technology .mag-card){position:relative;isolation:isolate}
+.season-new-year :is(.services .embla__slide,.our-technology .mag-card)::after{
+ content:"";position:absolute;inset:5px;z-index:8;pointer-events:none;border-radius:inherit;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23ffe5a0' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M16 3v7m0 12v7M3 16h7m12 0h7M7 7l5 5m8 8 5 5M7 25l5-5m8-8 5-5M34 5q16 5 2 12t5 12'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23f2d88e'%3E%3Cpath d='M7 4l4 2-3 7-4-2zM26 12l5 3-4 8-5-3zM14 27l3-3 6 5-3 3z'/%3E%3C/g%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-size:36px 36px,30px 30px;background-position:top 5px right 5px,bottom 5px left 5px;
+ filter:drop-shadow(0 0 2px #80530d) drop-shadow(0 0 4px #eac15b88);
+ animation:aurora-card-glow 4s ease-in-out infinite alternate;
+}
+.season-new-year :is(.services .embla__slide,.our-technology .mag-card):nth-child(even)::after{background-position:top 5px left 5px,bottom 5px right 5px;animation-delay:-1.7s;background-size:29px 29px,35px 35px}
+@keyframes aurora-card-glow{from{opacity:.75}to{opacity:1;filter:drop-shadow(0 0 2px #80530d) drop-shadow(0 0 6px #ffe6a5)}}
+@media(prefers-reduced-motion:reduce){.season-new-year :is(.services .embla__slide,.our-technology .mag-card)::after{animation:none}}
+
+/* Fine metallic frames: corner flourishes and a restrained moving highlight. */
+.season-new-year :is(.services .embla__slide,.our-technology .mag-card)::before{
+ content:"";position:absolute;inset:3px;z-index:7;pointer-events:none;border-radius:inherit;
+ border:1px solid #e8c66c99;
+ box-shadow:inset 0 0 0 1px #fff0b32b,inset 0 0 12px #d5a33722;
+ background:
+ linear-gradient(90deg,#fff3bb,#c99432) top left/24px 2px,
+ linear-gradient(180deg,#fff3bb,#c99432) top left/2px 24px,
+ linear-gradient(270deg,#fff3bb,#c99432) top right/24px 2px,
+ linear-gradient(180deg,#fff3bb,#c99432) top right/2px 24px,
+ linear-gradient(90deg,#fff3bb,#c99432) bottom left/24px 2px,
+ linear-gradient(0deg,#fff3bb,#c99432) bottom left/2px 24px,
+ linear-gradient(270deg,#fff3bb,#c99432) bottom right/24px 2px,
+ linear-gradient(0deg,#fff3bb,#c99432) bottom right/2px 24px;
+ background-repeat:no-repeat;
+ transition:box-shadow .35s,border-color .35s;
+}
+.season-new-year :is(.services .embla__slide,.our-technology .mag-card):is(:hover,:focus-within)::before{
+ border-color:#fff0b3;
+ box-shadow:inset 0 0 0 1px #fff0b355,inset 0 0 14px #e8c66c44,0 0 8px #e8c66c66;
+}
+@media(prefers-reduced-motion:reduce){.season-new-year :is(.services .embla__slide,.our-technology .mag-card)::before{transition:none}}
+
+/* CEO portrait and biography: premium champagne-gold framing. */
+.season-new-year .ceo-container :is(.ceo-text,.ceo-image-wrapper){
+ border:1px solid #e8c66c;
+ box-shadow:0 0 0 3px #c99b4133,0 0 0 4px #f2d88e66,0 12px 35px #080e2255;
+}
+.season-new-year .ceo-container :is(.ceo-text,.ceo-image-wrapper){
+ outline:1px solid #fff0b366;outline-offset:-7px;
+}
+.season-new-year .ceo-container .ceo-text{
+ background-image:linear-gradient(145deg,#fffdf5e8,#e6e8f2e8);
+}
+.season-new-year .ceo-container .ceo-recognition{
+ border:1px solid #d4ad58;border-left:4px solid #b88b38;
+ box-shadow:inset 0 0 0 2px #fff5d655;
+}
+.season-new-year .ceo-container .ceo-floating-card{
+ border:1px solid #e8c66c;box-shadow:0 0 0 2px #f2d88e33,0 8px 22px #10182d33;
+}
+.season-new-year .ceo-container :is(.ceo-text,.ceo-image-wrapper):hover{
+ outline-color:#fff0b3;
+ box-shadow:0 0 0 3px #c99b4155,0 0 0 4px #f2d88e99,0 0 18px #e8c66c44;
+}
+.season-new-year .ceo-container .ceo-image-area::after{
+ content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23ffe5a0' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M16 3v7m0 12v7M3 16h7m12 0h7M7 7l5 5m8 8 5 5M7 25l5-5m8-8 5-5M34 5q16 5 2 12t5 12'/%3E%3C/g%3E%3C/svg%3E") top 12px left 12px/38px 38px no-repeat;
+ filter:drop-shadow(0 0 3px #a97920);animation:aurora-card-glow 4s ease-in-out infinite alternate;
+}
+@media(prefers-reduced-motion:reduce){.season-new-year .ceo-container .ceo-image-area::after{animation:none}}
+
+/* Signature CEO treatment: editorial ivory and ceremonial portrait frame. */
+.season-new-year .ceo-container .ceo-text{
+ background-image:linear-gradient(155deg,#fffdf6,#f1eadb);
+ border:1px solid #b28a42;outline:none;
+ box-shadow:0 14px 40px #080e2266,inset 5px 0 #b28a42;
+}
+.season-new-year .ceo-container .ceo-name{color:#28354e;background:none;-webkit-text-fill-color:#28354e}
+.season-new-year .ceo-container .ceo-role{color:#876021}
+.season-new-year .ceo-container .ceo-image-wrapper{
+ border:5px solid #c69b48;outline:1px solid #fff0b3;outline-offset:-3px;
+ box-shadow:0 0 0 2px #6c4a1d,0 0 0 7px #e8c66c88,0 18px 42px #080e2288;
+}
+.season-new-year .ceo-container .ceo-image-area::after{
+ inset:-8px;background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23f5d98e' stroke-width='2'%3E%3Cpath d='M4 74V18Q4 4 18 4H74M10 54Q10 10 54 10M12 34Q34 34 34 12M14 14Q36 8 44 20Q24 20 20 44Q8 36 14 14Z'/%3E%3C/g%3E%3C/svg%3E") top left/70px 70px no-repeat,
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23f5d98e' stroke-width='2'%3E%3Cpath d='M76 6V62Q76 76 62 76H6M70 26Q70 70 26 70M68 46Q46 46 46 68M66 66Q44 72 36 60Q56 60 60 36Q72 44 66 66Z'/%3E%3C/g%3E%3C/svg%3E") bottom right/70px 70px no-repeat;
+ animation:none;filter:drop-shadow(0 1px 2px #604015);
+}
+.season-new-year .ceo-container .ceo-floating-card{background:#202943;color:#fff4dc;border-color:#e8c66c}
+.season-new-year .ceo-container .ceo-floating-card :is(strong,b,span,small,p){color:#f2d88e}
+.season-new-year .ceo-container .ceo-text:hover{box-shadow:0 14px 40px #080e2266,inset 5px 0 #d4ad58}
+.season-new-year .ceo-container .ceo-image-wrapper:hover{box-shadow:0 0 0 2px #6c4a1d,0 0 0 7px #e8c66caa,0 0 24px #e8c66c55}
+
+/* Commemorative photographic archive. */
+.season-new-year .event-card{border:3px solid #c69b48;box-shadow:0 0 0 1px #8e6728,0 12px 28px #20294333}
+.season-new-year .event-card::before{inset:5px;border:1px solid #ffe8a8aa;box-shadow:inset 0 0 0 2px #10182d33}
+.season-new-year .event-meta{justify-content:space-between;align-items:flex-start;gap:8px}
+.season-new-year .event-memory-year{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;padding:5px 12px;border:1px solid #fff0b3;border-radius:6px;background:linear-gradient(145deg,#10182df5,#34415bf5);color:#f2d88e;box-shadow:0 0 0 2px #b88b3866,0 4px 12px #0005;font-family:Georgia,serif;line-height:1.1}
+.season-new-year .event-memory-year span{font:600 .56rem Poppins,sans-serif;text-transform:uppercase;letter-spacing:.12em}
+.season-new-year .event-memory-year time{font-size:1.45rem;font-weight:700;letter-spacing:.05em}
+.season-new-year .event-label{color:#ffe5a0}
+.season-new-year .event-card:is(:hover,:focus-visible){border-color:#ffe8a8;box-shadow:0 0 0 1px #b88b38,0 0 18px #d5a33766,0 16px 30px #20294344}
+
+/* Small raised commemorative plaque, centered over the upper frame. */
+.season-new-year .event-grid{row-gap:2rem;padding-top:12px}
+.season-new-year .event-card{overflow:visible}
+.season-new-year .event-card :is(.event-image,.event-overlay){border-radius:inherit}
+.season-new-year .event-meta{justify-content:flex-end}
+.season-new-year .event-memory-year{
+ position:absolute;top:0;left:50%;transform:translate(-50%,-50%);
+ z-index:5;flex-direction:row;gap:6px;padding:4px 9px;
+ white-space:nowrap;border-radius:4px;
+}
+.season-new-year .event-memory-year span{font-size:.49rem;letter-spacing:.09em}
+.season-new-year .event-memory-year time{font-size:.98rem}
+
+/* Signature asymmetric Art Deco portrait frame, replacing the closed gold frame. */
+.season-new-year .ceo-container .ceo-image-wrapper{
+ border:1px solid #e8c66c66;outline:none;
+ border-radius:12px 42px 12px 42px;
+ box-shadow:0 18px 42px #080e2266;
+}
+.season-new-year .ceo-container .ceo-image-wrapper:hover{
+ outline:none;box-shadow:0 18px 42px #080e2266,0 0 22px #e8c66c22;
+}
+.season-new-year .ceo-container .ceo-image-area::after{
+ inset:-10px;z-index:4;
+ background:
+ linear-gradient(90deg,#a8782b,#fff1b6,#d4a447) top left/72% 4px,
+ linear-gradient(180deg,#fff1b6,#b18130) top left/4px 46%,
+ linear-gradient(90deg,#e8c66c,#fff1b6) left 12px top 10px/43% 1px,
+ linear-gradient(180deg,#e8c66c,#fff1b6) left 12px top 10px/1px 30%,
+ linear-gradient(270deg,#a8782b,#fff1b6,#d4a447) bottom right/58% 5px,
+ linear-gradient(0deg,#fff1b6,#b18130) bottom right/5px 64%,
+ linear-gradient(270deg,#e8c66c,#fff1b6) right 12px bottom 10px/35% 1px,
+ linear-gradient(0deg,#e8c66c,#fff1b6) right 12px bottom 10px/1px 40%;
+ background-repeat:no-repeat;filter:drop-shadow(0 0 3px #d4a44766);
+}
+@media(max-width:600px){.season-new-year .ceo-container .ceo-image-area::after{inset:-4px}}
