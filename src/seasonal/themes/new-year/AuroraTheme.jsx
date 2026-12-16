@@ -8,26 +8,26 @@ function Fireworks(){
   if(!ctx)return;
   const motion=matchMedia("(prefers-reduced-motion: reduce)");
   const colors=["#f2d88e","#bda7d8","#9de0d2","#fff4dc"];
-  let w=0,h=0,frame=0,last=0,next=0,visible=false,particles=[],rockets=[];
+  let w=0,h=0,frame=0,last=0,next=0,visible=false,particles=[],rockets=[],serial=0;
   const random=(a,b)=>a+Math.random()*(b-a);
   const resize=()=>{const d=Math.min(devicePixelRatio||1,1.5);w=canvas.clientWidth;h=canvas.clientHeight;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);particles=[];rockets=[];next=0;};
   const burst=(r)=>{
-   const count=w<768?18:36, speed=Math.min(w,h)*.19;
+   const count=w<768?18:36, speed=Math.min(w,h)*.28;
    for(let i=0;i<count;i++){
     const angle=(i/count)*Math.PI*2+random(-.1,.1),v=speed*random(.45,1.3);
-    particles.push({x:r.x,y:r.y,vx:Math.cos(angle)*v,vy:Math.sin(angle)*v,life:random(.65,1.5),age:0,color:r.color});
+    particles.push({x:r.x,y:r.y,vx:Math.cos(angle)*v,vy:Math.sin(angle)*v,life:random(1.3,2.2),age:0,color:r.color,id:r.id});
    }
   };
   const tick=t=>{
    frame=0;if(!visible||document.hidden||motion.matches)return;
    const dt=last?Math.min((t-last)/1000,.05):0;last=t;
    ctx.clearRect(0,0,w,h);
-   if(t>=next&&w&&h){
-    for(let j=0;j<3;j++){
-     const x=w*(j===0?random(.10,.25):j===1?random(.75,.90):random(.28,.72));
-     rockets.push({x,y:h*.95,target:h*random(.12,.48),speed:random(.65,1.05),color:colors[Math.floor(Math.random()*colors.length)]});
-    }
-    next=t+random(2500,3800);
+   const active=new Set([...rockets.map(r=>r.id),...particles.map(p=>p.id)]);
+   if(t>=next&&w&&h&&active.size<3){
+    const id=serial++, side=id%2;
+    const x=w*(side?random(.77,.90):random(.10,.23));
+    rockets.push({id,x,y:h*.95,target:h*random(.16,.48),speed:random(.85,1.2),color:colors[id%colors.length]});
+    next=t+random(550,850);
    }
    for(let j=rockets.length-1;j>=0;j--){
     const r=rockets[j],old=r.y;r.y-=h*r.speed*dt;
@@ -37,7 +37,7 @@ function Fireworks(){
    for(let i=particles.length-1;i>=0;i--){
     const p=particles[i];p.age+=dt;if(p.age>=p.life){particles.splice(i,1);continue;}
     const x=p.x,y=p.y;p.vx*=Math.exp(-1.1*dt);p.vy=p.vy*Math.exp(-1.1*dt)+h*.10*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
-    ctx.globalAlpha=Math.pow(1-p.age/p.life,.65);ctx.strokeStyle=p.color;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-p.vx*.035,y-p.vy*.035);ctx.lineTo(p.x,p.y);ctx.stroke();
+    ctx.globalAlpha=Math.pow(1-p.age/p.life,.65);ctx.strokeStyle=p.color;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-p.vx*.075,y-p.vy*.075);ctx.lineTo(p.x,p.y);ctx.stroke();ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,1.5,0,Math.PI*2);ctx.fill();
    }
    ctx.globalAlpha=1;frame=requestAnimationFrame(tick);
   };
