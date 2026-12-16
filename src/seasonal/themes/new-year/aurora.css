@@ -1,0 +1,32 @@
+/* Aurora 2027: independent seasonal layer */
+body.season-new-year{--color-primary:#9de0d2;--color-secondary:#bda7d8;--color-accent-yellow:#e7c778;background:#f8f7fc}
+.season-new-year [data-aurora]{position:relative;isolation:isolate}
+.aurora-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;border-radius:inherit}
+.aurora-back,.aurora-mid,.aurora-front{position:absolute;inset:0;transition:transform .55s ease-out}
+.aurora-back{z-index:0;background:radial-gradient(ellipse at 12% 20%,#5cc3ad40,transparent 55%),radial-gradient(ellipse at 90% 75%,#bda7d850,transparent 60%);transform:translate(var(--ax,0px),var(--ay,0px))}
+.aurora-mid{z-index:1;transform:translate(calc(var(--ax,0px)*1.5),calc(var(--ay,0px)*1.5))}
+.aurora-front{z-index:2;transform:translate(calc(var(--ax,0px)*2.3),calc(var(--ay,0px)*2.3))}
+.aurora-front i{position:absolute;width:5px;height:12px;border-radius:1px;background:linear-gradient(120deg,var(--tone),#fff9e5,var(--tone));animation:aurora-float 5s ease-in-out infinite alternate;opacity:.8}
+.aurora-firework{position:absolute;width:clamp(110px,23vw,300px);height:auto;color:var(--tone);translate:-50% -50%;animation:aurora-burst 7s ease-in-out infinite;filter:drop-shadow(0 0 6px currentColor)}
+.season-new-year .stage-hero .hero-atmosphere{background:linear-gradient(135deg,#173d46cc,#33294dbb)}
+.season-new-year .stage-hero .hero-overlay{position:relative;z-index:3}
+.season-new-year .stage-hero .aurora-scene{z-index:2}
+.season-new-year .stage-hero .hero-scroll-indicator{z-index:4}
+.aurora-greeting{position:relative;z-index:4;text-align:center;padding:12px 20px;font-weight:700;letter-spacing:.12em;color:#fff2cf;background:linear-gradient(100deg,#173d46,#514367,#173d46);border-block:1px solid #e7c778}
+.aurora-scene--hero+.aurora-greeting{position:absolute;bottom:42px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;border-radius:30px;font-size:clamp(.7rem,1.5vw,1rem)}
+.aurora-rule{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:12px;margin:8px auto;width:min(240px,75%);color:#9b7939}
+.aurora-rule:before,.aurora-rule:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#c9a45c)}
+.aurora-rule:after{rotate:180deg}
+.season-new-year [data-aurora]:not([data-aurora=hero])>:not(.aurora-scene){position:relative;z-index:1}
+.season-new-year .navbar-container{border-bottom:1px solid #e7c778}
+.season-new-year .section-title{color:#514367}
+.season-new-year .section-title:after{background:linear-gradient(90deg,#5cc3ad,#e7c778,#bda7d8)}
+.season-new-year .services{background:linear-gradient(145deg,#f1fbf8,#f5effb)}
+.season-new-year .our-technology{background:linear-gradient(145deg,#f4f0fa,#edf9f7)}
+.season-new-year .footer{background:linear-gradient(130deg,#173d46,#302b4b)}
+.season-new-year .footer .aurora-greeting{margin:16px auto;max-width:90%}
+[data-aurora-visible=false] .aurora-front i,[data-aurora-visible=false] .aurora-firework{animation-play-state:paused}
+@keyframes aurora-float{from{translate:0 -5px;opacity:.45}to{translate:4px 8px;opacity:1}}
+@keyframes aurora-burst{0%,100%{scale:.65;opacity:.15}40%{scale:1;opacity:.85}75%{scale:1.15;opacity:.35}}
+@media(max-width:768px){.aurora-front i:nth-child(even){display:none}.aurora-scene--hero+.aurora-greeting{bottom:24px}.aurora-firework{opacity:.5}}
+@media(prefers-reduced-motion:reduce){.aurora-scene *{animation:none!important;transition:none!important;transform:none}.aurora-firework{opacity:.5}}
