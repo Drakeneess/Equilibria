@@ -77,6 +77,12 @@ export default function Eventos() {
 
             <div className="event-overlay">
               <div className="event-meta">
+                {/^\d{4}-/.test(event.date || "") && (
+                  <span className="event-memory-year" aria-label={`Año del evento: ${event.date.slice(0, 4)}`}>
+                    <span>Memorias</span>
+                    <time dateTime={event.date}>{event.date.slice(0, 4)}</time>
+                  </span>
+                )}
                 <span className="event-count">
                   {event.imageCount} fotos
                 </span>
