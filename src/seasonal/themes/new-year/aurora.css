@@ -289,3 +289,11 @@ body.season-new-year{background-color:#e8eaf2}
 .season-new-year .aurora-scene--trust .aurora-front i[data-motif]{scale:calc(var(--ornament-scale,1)*.85)}
 .season-new-year [data-aurora-visible=false] .aurora-front i[data-motif]{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.season-new-year .aurora-front i[data-motif]{animation:none;opacity:1}}
+
+/* Blue Champagne: lighter blue surfaces, retaining midnight hero and footer. */
+.season-new-year :is(.services,.about-container,.ceo-container,.contact){
+ background-color:#34496b;
+ background-image:var(--ny-grain),var(--ny-dust),radial-gradient(ellipse at 85% 15%,#797fa455,transparent 65%),linear-gradient(135deg,#34496b,#526789);
+}
+.season-new-year :is(.services,.about-container,.ceo-container,.contact) :is(.section-title,.services-kicker,.ceo-kicker,.contact-kicker){color:#fff0b8}
+.season-new-year :is(.services-intro,.ceo-intro,.contact-intro){color:#fff}
