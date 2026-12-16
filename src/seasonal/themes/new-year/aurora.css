@@ -388,3 +388,16 @@ body.season-new-year{background-color:#e8eaf2}
 .season-new-year .event-memory-year time{font-size:1.45rem;font-weight:700;letter-spacing:.05em}
 .season-new-year .event-label{color:#ffe5a0}
 .season-new-year .event-card:is(:hover,:focus-visible){border-color:#ffe8a8;box-shadow:0 0 0 1px #b88b38,0 0 18px #d5a33766,0 16px 30px #20294344}
+
+/* Small raised commemorative plaque, centered over the upper frame. */
+.season-new-year .event-grid{row-gap:2rem;padding-top:12px}
+.season-new-year .event-card{overflow:visible}
+.season-new-year .event-card :is(.event-image,.event-overlay){border-radius:inherit}
+.season-new-year .event-meta{justify-content:flex-end}
+.season-new-year .event-memory-year{
+ position:absolute;top:0;left:50%;transform:translate(-50%,-50%);
+ z-index:5;flex-direction:row;gap:6px;padding:4px 9px;
+ white-space:nowrap;border-radius:4px;
+}
+.season-new-year .event-memory-year span{font-size:.49rem;letter-spacing:.09em}
+.season-new-year .event-memory-year time{font-size:.98rem}
