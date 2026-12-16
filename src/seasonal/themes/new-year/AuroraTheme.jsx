@@ -1,6 +1,6 @@
 import {useEffect,useState,useRef,Fragment} from "react";
 import {createPortal} from "react-dom";
-const targets=[["hero",".stage-hero"],["nav",".navbar-container"],["trust",".trustbar"],["ceo",".ceo-header"],["services",".services-header"],["technology",".technology-header"],["about",".about-header"],["events",".event-header"],["contact",".contact-header"],["promo",".promo-header"],["footer",".footer"]];
+const targets=[["hero",".stage-hero"],["nav",".navbar-container"],["trust",".trustbar"],["ceo",".ceo-header"],["services",".services-header"],["technology",".technology-header"],["events",".event-header"],["contact",".contact-header"],["promo",".promo-header"],["footer",".footer"]];
 function Fireworks(){
  const ref=useRef(null);
  useEffect(()=>{
