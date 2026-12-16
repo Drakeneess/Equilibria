@@ -114,3 +114,8 @@ body.season-new-year {
 @media(max-width:768px){.season-new-year .aurora-greeting--hero{padding:8px 14px;letter-spacing:.06em}}
 @media(prefers-reduced-motion:reduce){.season-new-year .aurora-greeting--hero{animation:none;transition:none;transform:none}.season-new-year .aurora-greeting--hero::before{animation:none}}
 .season-new-year [data-aurora-visible=false] .aurora-greeting--hero,.season-new-year [data-aurora-visible=false] .aurora-greeting--hero::before{animation-play-state:paused}
+
+/* Compact the top of the festive hero without changing the base theme. */
+.season-new-year .stage-hero{padding-top:4.5rem}
+.season-new-year .aurora-greeting--hero{margin-bottom:-.5rem}
+@media(max-width:768px){.season-new-year .stage-hero{padding-top:4rem}.season-new-year .aurora-greeting--hero{margin-bottom:-.25rem}}
