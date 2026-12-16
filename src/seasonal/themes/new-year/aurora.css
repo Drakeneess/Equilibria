@@ -165,3 +165,26 @@ body.season-new-year {
 .season-new-year .footer .aurora-greeting{width:max-content;max-width:100%;box-sizing:border-box;margin:24px auto 0;border:1px solid #d4af37;border-radius:999px;padding:12px 24px;transform:translate3d(var(--ax,0px),var(--ay,0px),0);transition:transform .35s ease-out;animation:aurora-badge-float 4s ease-in-out infinite;box-shadow:0 0 20px #e4c77d22}
 @media(max-width:640px){.season-new-year .footer{padding:2.5rem .85rem 1.5rem}}
 @media(prefers-reduced-motion:reduce){.season-new-year .footer .aurora-greeting{animation:none;transform:none;transition:none}}
+
+/* Floating midnight navigation; keep the outer fixed wrapper transparent. */
+.season-new-year .navbar{background:transparent;pointer-events:none}
+.season-new-year .navbar-container{background:linear-gradient(120deg,#152036f5,#302642f5);border:1px solid #e4c77d80;box-shadow:0 12px 32px #10182d55,inset 0 1px 0 #ffffff16;isolation:isolate}
+.season-new-year .navbar--visible .navbar-container{pointer-events:auto}
+.season-new-year .navbar-container::before{background:radial-gradient(ellipse at 15% 50%,#9de0d21a,transparent 45%),radial-gradient(ellipse at 85% 50%,#bda7d820,transparent 45%)}
+.season-new-year .navbar-container::after{background:linear-gradient(90deg,transparent,#e4c77d88,transparent)}
+.season-new-year .navbar .nav-brand{background:#ffffff0c;border:1px solid #e4c77d30}
+.season-new-year .navbar .nav-link{color:#fff4dc}
+.season-new-year .navbar .nav-link::before{background:#e4c77d16}
+.season-new-year .navbar .nav-link.active{color:#f2d88e}
+.season-new-year .navbar .nav-link::after{background:#f2d88e;box-shadow:0 0 8px #e4c77d88;width:.85rem;height:2px;border-radius:2px}
+.season-new-year .navbar .nav-cta{background:linear-gradient(115deg,#c5a052,#f2d88e,#d0aa60);color:#192239;box-shadow:0 4px 16px #e4c77d30}
+.season-new-year .navbar .nav-toggle{background:#ffffff12;border:1px solid #e4c77d40}
+.season-new-year .navbar .nav-toggle span{background:#f2d88e}
+.season-new-year .aurora-scene--nav{pointer-events:none;overflow:hidden;border-radius:inherit}
+.season-new-year .aurora-scene--nav .aurora-front{opacity:.45}
+@media(max-width:860px){
+ .season-new-year .navbar-container{overflow:visible}
+ .season-new-year .navbar .nav-links{background:linear-gradient(135deg,#192239,#302642);border-color:#e4c77d60;box-shadow:0 16px 32px #10182d55}
+ .season-new-year .navbar .nav-link::after{width:5px;height:5px}
+}
+@media(prefers-reduced-motion:reduce){.season-new-year .navbar *{transition:none}}
