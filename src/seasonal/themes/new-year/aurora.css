@@ -212,3 +212,13 @@ body.season-new-year{
  background-image:var(--ny-grain),radial-gradient(ellipse at 85% 15%,#49347780,transparent 60%),linear-gradient(135deg,#10182d,#202943);
  background-size:160px 160px,cover,cover;
 }
+
+/* Stable navigation geometry, independent of decorative layers. */
+.season-new-year .navbar-container{box-sizing:border-box;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);width:min(100%,1120px);gap:1rem;padding:.55rem .85rem;align-items:center}
+.season-new-year .navbar .nav-brand{justify-self:start}
+.season-new-year .navbar .nav-links{justify-self:center;gap:clamp(.25rem,1vw,.85rem);margin:0;padding:0;list-style:none}
+.season-new-year .navbar .nav-actions{justify-self:end;white-space:nowrap}
+.season-new-year .navbar .nav-link{white-space:nowrap;line-height:1.3}
+.season-new-year .navbar .aurora-scene--nav{position:absolute;inset:0;z-index:0;pointer-events:none}
+.season-new-year .navbar .nav-link:hover{color:#f2d88e}
+@media(max-width:860px){.season-new-year .navbar-container{grid-template-columns:1fr auto;gap:.5rem}.season-new-year .navbar .nav-links{justify-self:stretch;gap:.45rem;padding:.75rem}.season-new-year .navbar .nav-actions{grid-column:2}}
