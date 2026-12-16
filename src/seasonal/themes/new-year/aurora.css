@@ -119,3 +119,12 @@ body.season-new-year {
 .season-new-year .stage-hero{padding-top:4.5rem}
 .season-new-year .aurora-greeting--hero{margin-bottom:-.5rem}
 @media(max-width:768px){.season-new-year .stage-hero{padding-top:4rem}.season-new-year .aurora-greeting--hero{margin-bottom:-.25rem}}
+
+/* Full-width trust bar: seamless atmosphere, compact legal content. */
+.season-new-year .trustbar{position:relative;overflow:hidden;padding:18px 20px;border-block:1px solid #d4af3738;background:linear-gradient(105deg,#19223a,#24243e 50%,#19223a)}
+.season-new-year .trustbar-container{position:relative;z-index:3;gap:8px}
+.aurora-scene--trust .aurora-back{background:radial-gradient(ellipse at 0% 50%,#d4af3726,transparent 38%),radial-gradient(ellipse at 100% 50%,#bda7d82b,transparent 38%);inset:-20px}
+.aurora-scene--trust .aurora-front i{opacity:.65}
+.season-new-year .trustbar .trust-item svg{color:#e4c77d}
+.season-new-year .trustbar .trustbar-link{color:#f2d88e}
+@media(max-width:600px){.season-new-year .trustbar{padding:14px 16px}.aurora-scene--trust .aurora-front{opacity:.35}}
