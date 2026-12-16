@@ -30,3 +30,32 @@ body.season-new-year{--color-primary:#9de0d2;--color-secondary:#bda7d8;--color-a
 @keyframes aurora-burst{0%,100%{scale:.65;opacity:.15}40%{scale:1;opacity:.85}75%{scale:1.15;opacity:.35}}
 @media(max-width:768px){.aurora-front i:nth-child(even){display:none}.aurora-scene--hero+.aurora-greeting{bottom:24px}.aurora-firework{opacity:.5}}
 @media(prefers-reduced-motion:reduce){.aurora-scene *{animation:none!important;transition:none!important;transform:none}.aurora-firework{opacity:.5}}
+
+/* Midnight celebration palette: seasonal, not a permanent brand change. */
+body.season-new-year {
+ --color-primary:#e4c77d;--color-secondary:#b49755;
+ --color-primary-strong:#a47b2c;--color-secondary-strong:#68528e;
+ --color-accent-green:#176b70;--color-accent-purple:#493477;
+ --color-accent-yellow:#f2d88e;--color-light:#fffaf0;--color-light-alt:#f2eee5;
+ background:#f6f1e7;
+}
+.season-new-year .navbar {background:linear-gradient(115deg,#10182d,#29233e);color:#fff4dc;}
+.season-new-year .navbar-container {border-color:#d4af37;}
+.season-new-year .navbar .nav-link,.season-new-year .navbar .nav-toggle {color:#fff4dc;}
+.season-new-year .navbar .nav-link:hover {color:#f2d88e;}
+.season-new-year .stage-hero .hero-atmosphere {background:radial-gradient(ellipse at 18% 20%,#258e9155,transparent 55%),radial-gradient(ellipse at 85% 65%,#493477aa,transparent 60%),linear-gradient(130deg,#10182ddd,#141a35b8);}
+.season-new-year .stage-hero .hero-title,.season-new-year .stage-hero .hero-description {color:#fff4dc;text-shadow:0 2px 12px #10182d;}
+.season-new-year .hero-btn-primary {background:linear-gradient(115deg,#b58b35,#ffe6a4,#c59b46);color:#182039;border-color:#d4af37;}
+.season-new-year .hero-btn-secondary {color:#fff4dc;border-color:#e4c77d;}
+.season-new-year .aurora-greeting {background:linear-gradient(100deg,#10182d,#493477,#10182d);border-color:#d4af37;}
+.season-new-year .aurora-back {background:radial-gradient(ellipse at 10% 15%,#d4af3733,transparent 55%),radial-gradient(ellipse at 90% 75%,#49347725,transparent 60%);}
+.season-new-year .section-title {color:#302649;}
+.season-new-year .section-title:after {background:linear-gradient(90deg,#a47b2c,#f2d88e,#a47b2c);}
+.season-new-year :is(.services,.about-container,.ceo-container,.contact) {background:linear-gradient(145deg,#fffaf0,#eee5d4);}
+.season-new-year :is(.our-technology,.event-section) {background:linear-gradient(145deg,#f1edf7,#e8eaf2);}
+.season-new-year .trustbar {background:#19223a;color:#fff4dc;}
+.season-new-year .trustbar :is(.trust-item,.trustbar-link) {color:#fff4dc;}
+.season-new-year .footer {background:radial-gradient(ellipse at 85% 15%,#49347780,transparent 60%),linear-gradient(135deg,#10182d,#202943);color:#fff4dc;}
+.season-new-year .footer :is(h2,h3,h4,a) {color:#f2d88e;}
+.season-new-year :is(.service-tab,.carousel-side-control,.mag-side):hover {border-color:#b58b35;}
+.season-new-year .aurora-front i {box-shadow:0 0 5px #d4af3755;}
