@@ -1,6 +1,6 @@
 import {useEffect,useState,useRef,Fragment} from "react";
 import {createPortal} from "react-dom";
-const targets=[["hero",".stage-hero"],["nav",".navbar-container"],["trust",".trustbar-container"],["ceo",".ceo-header"],["services",".services-header"],["technology",".technology-header"],["about",".about-header"],["events",".event-header"],["contact",".contact-header"],["promo",".promo-header"],["footer",".footer"]];
+const targets=[["hero",".stage-hero"],["nav",".navbar-container"],["trust",".trustbar"],["ceo",".ceo-header"],["services",".services-header"],["technology",".technology-header"],["about",".about-header"],["events",".event-header"],["contact",".contact-header"],["promo",".promo-header"],["footer",".footer"]];
 function Fireworks(){
  const ref=useRef(null);
  useEffect(()=>{
@@ -51,7 +51,7 @@ function Fireworks(){
 }
 function Scene({type}){
  const large=type==="hero"||type==="footer";
- return <><div className={"aurora-scene aurora-scene--"+type} aria-hidden="true"><div className="aurora-back"/><div className="aurora-mid">{large&&<><Fireworks/></>}</div><div className="aurora-front">{Array.from({length:large?32:12},(_,i)=><i key={i} style={{left:(i%2?3+i*11%19:78+i*13%19)+"%",top:(i*31%90+5)+"%","--tone":["#e7c778","#bda7d8","#9de0d2"][i%3],animationDelay:-i*.37+"s",rotate:i*37+"deg"}}/>)}</div></div>{type==="footer"&&<div className="aurora-greeting">Feliz Año Nuevo · 2027</div>}{!large&&type!=="nav"&&<div className="aurora-rule" aria-hidden="true"><span>✦</span></div>}</>;
+ return <><div className={"aurora-scene aurora-scene--"+type} aria-hidden="true"><div className="aurora-back"/><div className="aurora-mid">{large&&<><Fireworks/></>}</div><div className="aurora-front">{Array.from({length:large?32:12},(_,i)=><i key={i} style={{left:(i%2?3+i*11%19:78+i*13%19)+"%",top:(i*31%90+5)+"%","--tone":["#e7c778","#bda7d8","#9de0d2"][i%3],animationDelay:-i*.37+"s",rotate:i*37+"deg"}}/>)}</div></div>{type==="footer"&&<div className="aurora-greeting">Feliz Año Nuevo · 2027</div>}{!large&&type!=="nav"&&type!=="trust"&&<div className="aurora-rule" aria-hidden="true"><span>✦</span></div>}</>;
 }
 export default function AuroraTheme(){
  const [nodes,setNodes]=useState([]);
