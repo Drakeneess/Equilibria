@@ -49,9 +49,31 @@ function Fireworks(){
  },[]);
  return <canvas ref={ref} aria-hidden="true" style={{position:"absolute",inset:0,width:"100%",height:"100%",pointerEvents:"none"}}/>;
 }
+// Stable, section-specific layouts: no random changes on React re-renders.
+function makeOrnaments(type,count){
+ let seed=2166136261;
+ for(const ch of type)seed=Math.imul(seed^ch.charCodeAt(0),16777619)>>>0;
+ const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ const range=(a,b)=>a+(b-a)*random();
+ let motifs=[];
+ return Array.from({length:count},(_,i)=>{
+  if(!motifs.length){motifs=Array.from({length:9},(_,j)=>j+1);for(let j=8;j>0;j--){const k=Math.floor(random()*(j+1));[motifs[j],motifs[k]]=[motifs[k],motifs[j]];}}
+  const side=i%2,slot=Math.floor(i/2),slots=Math.ceil(count/2);
+  return {motif:motifs.pop(),style:{
+   left:range(side?4:78,side?22:94)+"%",
+   top:(5+(slot+range(.15,.85))*90/slots)+"%",
+   rotate:range(-55,55)+"deg",
+   "--ornament-scale":range(.72,1.25),
+   "--float-time":range(4.2,7.6)+"s",
+   "--glint-time":range(2.7,5.2)+"s",
+   animationDelay:range(-7,0)+"s, "+range(-5,0)+"s"
+  }};
+ });
+}
+const ornamentLayouts=Object.fromEntries(targets.map(([type])=>[type,makeOrnaments(type,type==="hero"||type==="footer"?32:12)]));
 function Scene({type}){
  const large=type==="hero"||type==="footer";
- return <><div className={"aurora-scene aurora-scene--"+type} aria-hidden="true"><div className="aurora-back"/><div className="aurora-mid">{large&&<><Fireworks/></>}</div><div className="aurora-front">{Array.from({length:large?32:12},(_,i)=><i key={i} style={{left:(i%2?3+i*11%19:78+i*13%19)+"%",top:(i*31%90+5)+"%","--tone":["#e7c778","#bda7d8","#9de0d2"][i%3],animationDelay:-i*.37+"s",rotate:i*37+"deg"}}/>)}</div></div>{type==="footer"&&<div className="aurora-greeting">Feliz Año Nuevo · 2027</div>}{!large&&type!=="nav"&&type!=="trust"&&<div className="aurora-rule" aria-hidden="true"><span>✦</span></div>}</>;
+ return <><div className={"aurora-scene aurora-scene--"+type} aria-hidden="true"><div className="aurora-back"/><div className="aurora-mid">{large&&<><Fireworks/></>}</div><div className="aurora-front">{ornamentLayouts[type].map(({motif,style},i)=><i key={i} data-motif={motif} style={style}/>)}</div></div>{type==="footer"&&<div className="aurora-greeting">Feliz Año Nuevo · 2027</div>}{!large&&type!=="nav"&&type!=="trust"&&<div className="aurora-rule" aria-hidden="true"><span>✦</span></div>}</>;
 }
 export default function AuroraTheme(){
  const [nodes,setNodes]=useState([]);
