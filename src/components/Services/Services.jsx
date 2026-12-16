@@ -106,7 +106,7 @@ export default function Services() {
           <span className="services-kicker">Tratamientos</span>
 
           <h2 className="section-title">
-            Nuestros Servicios
+            Servicios de fisioterapia y kinesiología
           </h2>
         </div>
 
@@ -138,7 +138,7 @@ export default function Services() {
           <span className="services-kicker">Tratamientos</span>
 
           <h2 className="section-title">
-            Nuestros Servicios
+            Servicios de fisioterapia y kinesiología
           </h2>
 
           <p className="services-error">{error}</p>
@@ -159,12 +159,11 @@ export default function Services() {
         <span className="services-kicker">Tratamientos</span>
 
         <h2 className="section-title">
-          Nuestros Servicios
+          Servicios de fisioterapia y kinesiología
         </h2>
 
         <p className="services-intro">
-          Explora nuestras áreas de atención y encuentra el tratamiento más adecuado
-          para tu proceso de recuperación, bienestar o mejora física.
+          Conoce nuestras áreas de fisioterapia, kinesiología y rehabilitación física en La Paz. El equipo de Equilibria te orienta sobre las opciones de atención según tus necesidades y objetivos de recuperación.
         </p>
       </div>
 

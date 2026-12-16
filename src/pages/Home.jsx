@@ -1,3 +1,4 @@
+import "../seo-accessibility.css";
 import Hero from "../components/Hero/hero";
 import Navbar from "../components/Navbar/navbar";
 import CEOSection from "../components/CEO/CEOSection";
@@ -11,11 +12,13 @@ import usePageTitle from "../hooks/usePageTitle";
 import TrustBar from "../components/TrustBar/TrustBar";
 
 export default function Home() {
-  usePageTitle("Equilibria | Bienestar a tu alcance");
+  usePageTitle("Fisioterapia y Kinesiología en La Paz | Equilibria");
 
   return (
     <>
+      <a className="seo-skip-link" href="#main-content">Saltar al contenido principal</a>
       <Navbar />
+      <main id="main-content" tabIndex={-1}>
 
       <div className="hero-wrapper">
         <Hero/>
@@ -27,6 +30,7 @@ export default function Home() {
       <Blog />
       <Contact />
       <PromoBanner />
+      </main>
       <Footer />
     </>
   );
