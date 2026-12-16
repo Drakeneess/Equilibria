@@ -266,3 +266,26 @@ body.season-new-year{
 .season-new-year .aurora-front i[data-motif]{scale:var(--ornament-scale,1)}
 .season-new-year .aurora-scene--nav .aurora-front i[data-motif]{scale:calc(var(--ornament-scale,1)*.55)}
 .season-new-year .aurora-scene--trust .aurora-front i[data-motif]{scale:calc(var(--ornament-scale,1)*.7)}
+
+/* Midnight sections and higher-contrast golden ornaments. */
+body.season-new-year{background-color:#e8eaf2}
+.season-new-year :is(.services,.about-container,.ceo-container,.contact){
+ background-color:#192239;
+ background-image:var(--ny-grain),var(--ny-dust),radial-gradient(ellipse at 85% 15%,#49347780,transparent 65%),linear-gradient(135deg,#10182d,#202943);
+ background-size:160px 160px,113px 97px,149px 131px,cover,cover;
+}
+.season-new-year :is(.services,.about-container,.ceo-container,.contact) :is(.section-title,.services-kicker,.ceo-kicker,.contact-kicker){color:#f2d88e}
+.season-new-year :is(.services-intro,.ceo-intro,.contact-intro){color:#f0edf5}
+.season-new-year .aurora-front i[data-motif]{
+ background-image:linear-gradient(125deg,#b58122 0%,#f4c34f 24%,#fff6c5 43%,#fffef1 50%,#efbc40 66%,#b58122 100%);
+ animation-name:aurora-float-bright,aurora-gold-glint;
+ opacity:1;
+}
+@keyframes aurora-float-bright{from{translate:0 -5px;opacity:.82}to{translate:4px 8px;opacity:1}}
+.season-new-year .aurora-front{filter:drop-shadow(0 0 1px #91600caa) drop-shadow(0 0 3px #e4b94e99)}
+.season-new-year :is(.services,.ceo-container,.contact,.stage-hero,.footer) .aurora-front{filter:drop-shadow(0 0 2px #ffe5a5bb) drop-shadow(0 0 5px #e4b94e88)}
+.season-new-year .aurora-front i[data-motif]{scale:calc(var(--ornament-scale,1)*1.2)}
+.season-new-year .aurora-scene--nav .aurora-front i[data-motif]{scale:calc(var(--ornament-scale,1)*.65)}
+.season-new-year .aurora-scene--trust .aurora-front i[data-motif]{scale:calc(var(--ornament-scale,1)*.85)}
+.season-new-year [data-aurora-visible=false] .aurora-front i[data-motif]{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.season-new-year .aurora-front i[data-motif]{animation:none;opacity:1}}
