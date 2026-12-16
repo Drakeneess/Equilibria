@@ -32,6 +32,7 @@ export default function ServiceCard({ id, title, short_desc }) {
       <img
         src={API_URL}
         loading="lazy"
+        decoding="async"
         alt={title}
         className={`service-img ${loaded ? "loaded" : "loading"}`}
         onLoad={() => setLoaded(true)}
