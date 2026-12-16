@@ -67,6 +67,7 @@ export default function Eventos() {
                   src={covers[event.slug]}
                   alt={event.title}
                   loading="lazy"
+                  decoding="async"
                 />
               ) : (
                 <div className={`event-placeholder ${loading ? "loading" : ""}`}>
