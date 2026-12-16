@@ -188,3 +188,27 @@ body.season-new-year {
  .season-new-year .navbar .nav-link::after{width:5px;height:5px}
 }
 @media(prefers-reduced-motion:reduce){.season-new-year .navbar *{transition:none}}
+
+/* Fine, static paper grain and champagne dust; background layers only. */
+body.season-new-year{
+ --ny-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.085'/%3E%3C/svg%3E");
+ --ny-dust:radial-gradient(circle at 13px 19px,#b58b3520 0 1px,transparent 1.6px),radial-gradient(circle at 67px 53px,#bda7d82b 0 .7px,transparent 1.5px);
+ background-image:var(--ny-grain),var(--ny-dust);
+ background-size:160px 160px,113px 97px,149px 131px;
+}
+.season-new-year :is(.services,.about-container,.ceo-container,.contact){
+ background-image:var(--ny-grain),var(--ny-dust),linear-gradient(145deg,#fffaf0,#eee5d4);
+ background-size:160px 160px,113px 97px,149px 131px,cover;
+}
+.season-new-year :is(.our-technology,.event-section){
+ background-image:var(--ny-grain),var(--ny-dust),linear-gradient(145deg,#f1edf7,#e8eaf2);
+ background-size:160px 160px,113px 97px,149px 131px,cover;
+}
+.season-new-year .stage-hero .hero-atmosphere{
+ background-image:var(--ny-grain),radial-gradient(ellipse at 18% 20%,#258e9155,transparent 55%),radial-gradient(ellipse at 85% 65%,#493477aa,transparent 60%),linear-gradient(130deg,#10182ddd,#141a35b8);
+ background-size:160px 160px,cover,cover,cover;
+}
+.season-new-year .footer{
+ background-image:var(--ny-grain),radial-gradient(ellipse at 85% 15%,#49347780,transparent 60%),linear-gradient(135deg,#10182d,#202943);
+ background-size:160px 160px,cover,cover;
+}
