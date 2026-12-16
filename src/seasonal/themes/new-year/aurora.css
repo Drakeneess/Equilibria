@@ -222,3 +222,21 @@ body.season-new-year{
 .season-new-year .navbar .aurora-scene--nav{position:absolute;inset:0;z-index:0;pointer-events:none}
 .season-new-year .navbar .nav-link:hover{color:#f2d88e}
 @media(max-width:860px){.season-new-year .navbar-container{grid-template-columns:1fr auto;gap:.5rem}.season-new-year .navbar .nav-links{justify-self:stretch;gap:.45rem;padding:.75rem}.season-new-year .navbar .nav-actions{grid-column:2}}
+
+/* New Year motifs: radial bursts, curling streamers and metallic confetti. */
+.season-new-year .aurora-front i:nth-child(n){
+ width:22px;height:22px;clip-path:none;border-radius:0;box-shadow:none;
+ background:var(--tone);opacity:.85;
+ mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M16 3v8m0 10v8M3 16h8m10 0h8M7 7l5 5m8 8 5 5M7 25l5-5m8-8 5-5'/%3E%3C/g%3E%3C/svg%3E");mask-size:contain;mask-repeat:no-repeat;mask-position:center;
+}
+.season-new-year .aurora-front i:nth-child(3n){
+ width:15px;height:24px;
+ mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 32'%3E%3Cpath d='M4 2C24 8-7 13 12 19S5 27 15 30' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.season-new-year .aurora-front i:nth-child(5n){
+ width:5px;height:9px;mask-image:none;border-radius:1px;
+ background:linear-gradient(135deg,var(--tone),#e4c77d,var(--tone));
+}
+.season-new-year .aurora-front i:nth-child(7n){width:28px;height:28px}
+.season-new-year .aurora-scene--nav .aurora-front i{scale:.55}
+.season-new-year .aurora-scene--trust .aurora-front i{scale:.7}
