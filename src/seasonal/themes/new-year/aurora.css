@@ -128,3 +128,19 @@ body.season-new-year {
 .season-new-year .trustbar .trust-item svg{color:#e4c77d}
 .season-new-year .trustbar .trustbar-link{color:#f2d88e}
 @media(max-width:600px){.season-new-year .trustbar{padding:14px 16px}.aurora-scene--trust .aurora-front{opacity:.35}}
+
+/* Feather ambient light on every edge; never expose a rectangular gradient. */
+.season-new-year .aurora-scene:not(.aurora-scene--hero):not(.aurora-scene--footer) .aurora-back{
+ inset:0;
+ background:radial-gradient(ellipse at 25% 35%,#d4af3726 0%,transparent 65%),radial-gradient(ellipse at 75% 65%,#49347720 0%,transparent 65%);
+ mask-image:linear-gradient(to right,transparent,#000 22%,#000 78%,transparent),linear-gradient(to bottom,transparent,#000 28%,#000 72%,transparent);
+ mask-composite:intersect;
+ -webkit-mask-image:linear-gradient(to right,transparent,#000 22%,#000 78%,transparent),linear-gradient(to bottom,transparent,#000 28%,#000 72%,transparent);
+ -webkit-mask-composite:source-in;
+}
+.season-new-year .aurora-scene--trust .aurora-back{
+ background:none!important;
+}
+.season-new-year .aurora-scene:not(.aurora-scene--hero):not(.aurora-scene--footer):not(.aurora-scene--trust) .aurora-back{
+ opacity:.65;
+}
