@@ -11,7 +11,7 @@ import usePageTitle from "../hooks/usePageTitle";
 import TrustBar from "../components/TrustBar/TrustBar";
 
 export default function Home() {
-  usePageTitle("Equilibria | Bienestar a tu alcance");
+  usePageTitle("Fisioterapia y Kinesiología en La Paz | Equilibria");
 
   return (
     <>
