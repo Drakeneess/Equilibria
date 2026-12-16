@@ -4,7 +4,6 @@ import "./navbar.css";
 import logo from "../../assets/logo.webp";
 
 const navItems = [
-  { label: "Nosotros", section: "about" },
   { label: "Servicios", section: "services" },
   { label: "Tecnología", section: "tecnologia" },
   { label: "Contacto", section: "contact" }
@@ -31,9 +30,7 @@ export default function Navbar() {
         return rect.top <= 140 && rect.bottom >= 140;
       });
 
-      if (current) {
-        setActiveSection(current.id);
-      }
+      setActiveSection(current?.id ?? "");
     };
 
     handleScroll();
