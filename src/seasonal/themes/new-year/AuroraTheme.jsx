@@ -8,11 +8,11 @@ function Fireworks(){
   if(!ctx)return;
   const motion=matchMedia("(prefers-reduced-motion: reduce)");
   const colors=["#f2d88e","#bda7d8","#9de0d2","#fff4dc"];
-  let w=0,h=0,frame=0,last=0,next=0,visible=false,particles=[],rocket=null;
+  let w=0,h=0,frame=0,last=0,next=0,visible=false,particles=[],rockets=[];
   const random=(a,b)=>a+Math.random()*(b-a);
-  const resize=()=>{const d=Math.min(devicePixelRatio||1,1.5);w=canvas.clientWidth;h=canvas.clientHeight;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);particles=[];rocket=null;next=0;};
+  const resize=()=>{const d=Math.min(devicePixelRatio||1,1.5);w=canvas.clientWidth;h=canvas.clientHeight;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);particles=[];rockets=[];next=0;};
   const burst=(r)=>{
-   const count=w<768?24:48, speed=Math.min(w,h)*.19;
+   const count=w<768?18:36, speed=Math.min(w,h)*.19;
    for(let i=0;i<count;i++){
     const angle=(i/count)*Math.PI*2+random(-.1,.1),v=speed*random(.45,1.3);
     particles.push({x:r.x,y:r.y,vx:Math.cos(angle)*v,vy:Math.sin(angle)*v,life:random(.65,1.5),age:0,color:r.color});
@@ -22,24 +22,26 @@ function Fireworks(){
    frame=0;if(!visible||document.hidden||motion.matches)return;
    const dt=last?Math.min((t-last)/1000,.05):0;last=t;
    ctx.clearRect(0,0,w,h);
-   if(!rocket&&t>=next&&w&&h){
-    const x=w*(Math.random()<.5?random(.08,.28):random(.72,.92));
-    rocket={x,y:h*.95,target:h*random(.15,.55),color:colors[Math.floor(Math.random()*colors.length)]};
-    next=t+random(1800,3400);
+   if(t>=next&&w&&h){
+    for(let j=0;j<3;j++){
+     const x=w*(j===0?random(.10,.25):j===1?random(.75,.90):random(.28,.72));
+     rockets.push({x,y:h*.95,target:h*random(.12,.48),speed:random(.65,1.05),color:colors[Math.floor(Math.random()*colors.length)]});
+    }
+    next=t+random(2500,3800);
    }
-   if(rocket){
-    const r=rocket,old=r.y;r.y-=h*.85*dt;
-    ctx.globalAlpha=.8;ctx.strokeStyle=r.color;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(r.x,old+8);ctx.lineTo(r.x,r.y);ctx.stroke();
-    if(r.y<=r.target){burst(r);rocket=null;}
+   for(let j=rockets.length-1;j>=0;j--){
+    const r=rockets[j],old=r.y;r.y-=h*r.speed*dt;
+    ctx.globalAlpha=.9;ctx.strokeStyle=r.color;ctx.lineWidth=1.7;ctx.beginPath();ctx.moveTo(r.x,old+10);ctx.lineTo(r.x,r.y);ctx.stroke();
+    if(r.y<=r.target){burst(r);rockets.splice(j,1);}
    }
    for(let i=particles.length-1;i>=0;i--){
     const p=particles[i];p.age+=dt;if(p.age>=p.life){particles.splice(i,1);continue;}
     const x=p.x,y=p.y;p.vx*=Math.exp(-1.1*dt);p.vy=p.vy*Math.exp(-1.1*dt)+h*.10*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
-    ctx.globalAlpha=.8*(1-p.age/p.life);ctx.strokeStyle=p.color;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x-p.vx*.035,y-p.vy*.035);ctx.lineTo(p.x,p.y);ctx.stroke();
+    ctx.globalAlpha=Math.pow(1-p.age/p.life,.65);ctx.strokeStyle=p.color;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-p.vx*.035,y-p.vy*.035);ctx.lineTo(p.x,p.y);ctx.stroke();
    }
    ctx.globalAlpha=1;frame=requestAnimationFrame(tick);
   };
-  const sync=()=>{if(visible&&!document.hidden&&!motion.matches){if(!frame){last=0;frame=requestAnimationFrame(tick);}}else{cancelAnimationFrame(frame);frame=0;last=0;particles=[];rocket=null;next=0;ctx.clearRect(0,0,w,h);}};
+  const sync=()=>{if(visible&&!document.hidden&&!motion.matches){if(!frame){last=0;frame=requestAnimationFrame(tick);}}else{cancelAnimationFrame(frame);frame=0;last=0;particles=[];rockets=[];next=0;ctx.clearRect(0,0,w,h);}};
   const ro=new ResizeObserver(resize);ro.observe(canvas);resize();
   const io=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();});io.observe(canvas);
   document.addEventListener("visibilitychange",sync);motion.addEventListener("change",sync);
@@ -49,7 +51,7 @@ function Fireworks(){
 }
 function Scene({type}){
  const large=type==="hero"||type==="footer";
- return <><div className={"aurora-scene aurora-scene--"+type} aria-hidden="true"><div className="aurora-back"/><div className="aurora-mid">{large&&<><Fireworks/></>}</div><div className="aurora-front">{Array.from({length:large?32:12},(_,i)=><i key={i} style={{left:(i%2?3+i*7%14:83+i*7%14)+"%",top:(i*31%90+5)+"%","--tone":["#e7c778","#bda7d8","#9de0d2"][i%3],animationDelay:-i*.37+"s",rotate:i*37+"deg"}}/>)}</div></div>{large&&<div className="aurora-greeting">{type==="hero"?"2027 · Un nuevo año en equilibrio":"Feliz Año Nuevo · 2027"}</div>}{!large&&type!=="nav"&&<div className="aurora-rule" aria-hidden="true"><span>✦</span></div>}</>;
+ return <><div className={"aurora-scene aurora-scene--"+type} aria-hidden="true"><div className="aurora-back"/><div className="aurora-mid">{large&&<><Fireworks/></>}</div><div className="aurora-front">{Array.from({length:large?32:12},(_,i)=><i key={i} style={{left:(i%2?3+i*11%19:78+i*13%19)+"%",top:(i*31%90+5)+"%","--tone":["#e7c778","#bda7d8","#9de0d2"][i%3],animationDelay:-i*.37+"s",rotate:i*37+"deg"}}/>)}</div></div>{large&&<div className="aurora-greeting">{type==="hero"?"2027 · Un nuevo año en equilibrio":"Feliz Año Nuevo · 2027"}</div>}{!large&&type!=="nav"&&<div className="aurora-rule" aria-hidden="true"><span>✦</span></div>}</>;
 }
 export default function AuroraTheme(){
  const [nodes,setNodes]=useState([]);
